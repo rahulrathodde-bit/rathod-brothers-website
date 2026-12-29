@@ -41,7 +41,7 @@ A small VPS with 2 GB of memory, for example from Hostinger, running Ubuntu with
 
 ## Option B: Vercel with a hosted database
 
-Use a paid Vercel plan: the free Hobby plan is for non-commercial use. Create a PostgreSQL database with any provider, import the source from a Git repository, and set the variables listed in `.env.example`. Run `npm run db:migrate`, `npm run db:seed` and `npm run admin:create` once from a computer, with the same `DATABASE_URL`. Vercel provides SSL. Two limits: photo uploads must be under 4.5 MB, and backups must be set up with the database provider.
+Use a paid Vercel plan: the free Hobby plan is for non-commercial use. Create a PostgreSQL database with any provider, import the source from a Git repository, and set the variables listed in `.env.example`. The build sets up the database and loads the starting content by itself. For the first dashboard login, add `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12 characters or more) in the Vercel settings and deploy again; delete both afterwards. Vercel provides SSL. Two limits: photo uploads must be under 4.5 MB, and backups must be set up with the database provider.
 
 ## Email
 

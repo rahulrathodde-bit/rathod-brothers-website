@@ -3,7 +3,7 @@ import { headers } from 'next/headers';
 import { q } from './db';
 
 const secret = () => {
-  const s = process.env.APP_SECRET;
+  const s = process.env.APP_SECRET || process.env.DATABASE_URL; // both are private to the server
   if (!s) throw new Error('APP_SECRET is not set');
   return s;
 };
