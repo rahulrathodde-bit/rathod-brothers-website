@@ -1,5 +1,6 @@
 import { ui, isUiKey } from '@/i18n/ui';
 import { forms, type FormName } from './forms';
+import { siteUrl } from './content';
 import { q } from './db';
 import { sendMail } from './mail';
 
@@ -25,7 +26,7 @@ export async function notify(id: string) {
   // Visa, passport and event enquiries belong to the travel team.
   const box = ['visa', 'passport', 'event'].includes(e.form) ? 'travel' : e.form;
   const [to] = await q<{ value: string }>('select value from settings where key = $1', [`mail_${box}`]);
-  const site = process.env.SITE_URL ?? '';
+  const site = siteUrl();
   const status = await sendMail({
     to: to?.value ?? '',
     replyTo: e.email || undefined,

@@ -13,7 +13,7 @@ export async function startSession(userId: string) {
   const token = randomBytes(32).toString('base64url');
   await q('delete from sessions where expires_at < now()');
   await q('insert into sessions (token_hash, user_id, expires_at) values ($1, $2, now() + make_interval(hours => $3))', [hash(token), userId, HOURS]);
-  (await cookies()).set(NAME, token, { httpOnly: true, sameSite: 'lax', secure: (process.env.SITE_URL ?? '').startsWith('https://'), path: '/admin', maxAge: HOURS * 3600 });
+  (await cookies()).set(NAME, token, { httpOnly: true, sameSite: 'lax', secure: (process.env.SITE_URL ?? '').startsWith('https://') || Boolean(process.env.VERCEL), path: '/admin', maxAge: HOURS * 3600 });
 }
 export async function endSession() {
   const jar = await cookies();

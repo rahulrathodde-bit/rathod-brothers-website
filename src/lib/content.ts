@@ -68,6 +68,8 @@ export const getSettings = cache(async (): Promise<Record<string, string>> => {
   return Object.fromEntries(rows.map((r) => [r.key, r.value]));
 });
 
-export const siteUrl = () => (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+// On Vercel the address comes from the project itself until SITE_URL is set.
+const vercelUrl = () => (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
+export const siteUrl = () => (process.env.SITE_URL || vercelUrl() || 'http://localhost:3000').replace(/\/$/, '');
 export const digits = (phone = '') => phone.replace(/\D/g, '');
 export const waLink = (number: string | undefined, text: string) => `https://wa.me/${digits(number)}?text=${encodeURIComponent(text)}`;
