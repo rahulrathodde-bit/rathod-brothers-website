@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #102b50;
+  --color-navy-deep: #0b1f3b;
+  --color-gold: #c49a43;
+  --color-gold-dark: #7f5f1d;
+  --color-ink: #252a32;
+  --color-mist: #f7f4ed;
+  --color-blue: #17457f;
+  --color-line: #ddd8cb;
+  --color-error: #a3271c;
+  --font-display: 'Marcellus', 'Noto Serif Devanagari Variable', 'Noto Serif Kannada Variable', Georgia, serif;
+  --font-script: 'Dancing Script', 'Noto Serif Devanagari Variable', 'Noto Serif Kannada Variable', cursive;
+  --font-sans: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Anek Kannada Variable', system-ui, sans-serif;
+  --breakpoint-nav: 74rem;
+}
+
+@layer base {
+  html { scroll-padding-top: 8rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink; }
+  h1, h2, h3 { @apply font-bold text-navy; text-wrap: balance; }
+  h1, h2 { @apply font-display font-normal; }
+  :lang(hi) h1, :lang(hi) h2, :lang(kn) h1, :lang(kn) h2 { font-weight: 500; }
+  h1 { @apply text-[clamp(2.3rem,4.6vw,4rem)] leading-[1.1]; }
+  h2 { @apply text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.16]; }
+  h3 { @apply text-xl leading-snug; }
+  :lang(hi) h1, :lang(hi) h2, :lang(kn) h1, :lang(kn) h2 { line-height: 1.35; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+  ::selection { background: var(--color-gold); color: var(--color-navy-deep); }
+  button { cursor: pointer; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 rounded-lg items-center justify-center gap-2.5 px-6 py-2.5 text-base font-semibold transition-colors duration-200;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8; }
+  .band { @apply py-16 md:py-28; }
+  .card { @apply rounded-2xl bg-white shadow-[0_1px_2px_rgb(11_31_59/0.06),0_14px_40px_rgb(11_31_59/0.08)]; }
+  .frame { @apply overflow-hidden rounded-2xl bg-[#e3e7ec]; }
+  .btn-gold { @apply btn bg-gold text-navy-deep hover:bg-[#d8b05b]; }
+  .btn-navy { @apply btn bg-blue text-white hover:bg-navy; }
+  .btn-line { @apply btn border border-current hover:bg-navy hover:text-white; }
+  .btn-line-light { @apply btn border border-white/60 text-white hover:bg-white hover:text-navy; }
+  .link { @apply font-semibold text-navy underline decoration-gold decoration-2 underline-offset-[6px] transition-colors hover:decoration-navy; }
+  .field { @apply block min-h-12 w-full rounded-lg border border-[#8b96a5] bg-white px-3.5 py-2.5 text-base text-ink focus:border-navy; }
+  .field[aria-invalid='true'] { @apply border-error; }
+  .zoom img { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .zoom:hover img { transform: scale(1.06); }
+}
+
+/* The stem: a gold line drawn wherever two parts of the group meet. */
+.stem { background: var(--color-gold); transform-origin: top; animation: stem 1.3s cubic-bezier(0.6, 0, 0.2, 1) both; }
+@keyframes stem { from { transform: scaleY(0); } }
+.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.settle { animation: settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes settle { from { transform: scale(1.06); } }
+/* The planes in the opening scene drift a little. */
+.plane { animation: plane 14s ease-in-out infinite alternate; }
+.plane-far { animation-duration: 19s; animation-direction: alternate-reverse; }
+@keyframes plane { from { translate: -14px 8px; } to { translate: 22px -12px; } }
+
+/* Parts below the screen wait here until src/lib/motion.ts brings them in. */
+.waiting { opacity: 0; }
+
+/* Movement that follows the scroll bar. Browsers without it show the finished picture. */
+@supports (animation-timeline: view()) {
+  .drift { animation: drift linear both; animation-timeline: view(); }
+  .slide { animation: slide linear both; animation-timeline: view(); }
+  .route-line { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 60% cover 62%; }
+  .route-plane { animation: fly linear both; animation-timeline: view(); animation-range: entry 60% cover 62%; }
+}
+@keyframes drift { from { transform: scale(1.16) translateY(-5.5%); } to { transform: scale(1.16) translateY(5.5%); } }
+@keyframes slide { from { transform: translateX(4%); } to { transform: translateX(-42%); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.route-plane { offset-path: path('M10 150 C 170 20, 370 -5, 610 58'); offset-distance: 100%; offset-rotate: auto; }
+
+/* Place names behind the welcome text. They are decoration, so they are not part of the text of the page. */
+.slide::before { content: attr(data-words); }
+
+/* The four divisions: the one in focus opens, the others make room. */
+@media (min-width: 64rem) and (hover: hover) {
+  .panels { display: flex; }
+  .panels > li { flex: 1 1 0; min-width: 0; transition: flex-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .panels .more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s; }
+  .panels .more > * { overflow: hidden; width: 21rem; }
+  .panels:not(:hover, :focus-within) > li:first-child, .panels > li:is(:hover, :focus-within) { flex-grow: 1.9; }
+  :is(.panels:not(:hover, :focus-within) > li:first-child, .panels > li:is(:hover, :focus-within)) .more { grid-template-rows: 1fr; opacity: 1; transition-delay: 0.12s; }
+}
+
+/* Cards lift, gold lines grow and gold buttons catch the light. */
+@media (hover: hover) {
+  a.card, li > .card:has(a, button), li.card:has(a, button) { transition: box-shadow 0.5s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  a.card:hover, li > .card:has(a, button):hover, li.card:has(a, button):hover { transform: translateY(-5px); box-shadow: 0 2px 4px rgb(11 31 59 / 0.06), 0 26px 60px rgb(11 31 59 / 0.17); }
+  main section:not([data-hero]) .btn-gold { background-image: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.55) 50%, transparent 60%); background-size: 250% 100%; background-position: 130% 0; background-repeat: no-repeat; transition: background-position 0.9s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s; }
+  main section:not([data-hero]) .btn-gold:hover { background-position: -40% 0; }
+}
+.fillup::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-navy); transform: translateY(101%); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.fillup:is(:hover, :focus-visible)::before { transform: none; }
+.fillup { transition: color 0.35s; }
+.fillup:is(:hover, :focus-visible) { color: white; }
+.fillup:focus-visible { outline-offset: -4px; }
+.grow { position: relative; }
+.grow::before { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--color-gold); transform: scaleX(0); transform-origin: left; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.grow:hover::before, .grow:focus-within::before { transform: scaleX(1); }
+
+/* Answers open smoothly where the browser can do it. */
+:root { interpolate-size: allow-keywords; }
+details::details-content { height: 0; overflow: clip; transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.45s allow-discrete; }
+details[open]::details-content { height: auto; }
+[data-languages]::details-content { height: auto; overflow: visible; transition: none; }
+[data-desk-pane]:not([hidden]), [data-pane]:not([hidden]) { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+dialog[open] { animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+dialog[open]::backdrop { animation: dim 0.35s; }
+@keyframes dim { from { opacity: 0; } }
+
+/* On the home page the header lies over the sky until the visitor scrolls. */
+[data-over] { position: fixed; inset-inline: 0; }
+@media (scripting: none) { [data-over] { position: absolute; } }
+[data-over='clear'] { background: transparent; border-color: transparent; }
+[data-over='clear'] :is(.head > a span, .head summary, .head > div > a:not(.btn-gold), .head > div > button, nav > ul > li > a, nav > ul > li > button) { color: white; }
+[data-over='clear'] :is(.head summary, .head > div > a:not(.btn-gold), .head > div > button):hover { background: rgb(255 255 255 / 0.15); }
+[data-over='clear'] nav { border-color: rgb(255 255 255 / 0.25); }
+@supports (animation-timeline: view()) {
+  .stem-scroll { transform-origin: top; animation: stem linear both; animation-timeline: view(); animation-range: entry 15% cover 45%; }
+}
+
+dialog { max-width: none; max-height: none; }
+dialog::backdrop { background: rgb(11 31 59 / 0.94); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+@media print { header nav, footer, .no-print { display: none; } }
+
+/* Dots below a sliding row on the home page. */
+.dots button { display: grid; min-width: 1.5rem; padding-block: 0.6rem; place-items: center; }
+.dots button::before { content: ''; display: block; height: 0.5rem; width: 0.5rem; border-radius: 1rem; background: #cfc8b6; transition: width 0.4s, background-color 0.3s; }
+.dots button[aria-current]::before { width: 1.75rem; background: var(--color-gold); }
+.dots[hidden] { display: none; }
+.chat:not([hidden]) > * { animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.chat > :nth-child(2) { animation-delay: 0.25s; }
+.chat > :nth-child(3) { animation-delay: 0.5s; }

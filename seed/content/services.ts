@@ -1,0 +1,155 @@
+import type { SeedEntry } from './types.ts';
+
+export const services: SeedEntry[] = [
+  {
+    slug: 'domestic-air-ticketing', image: 'wing', shared: { group: 'air', category: 'air' },
+    name: ['Domestic Air Ticketing', 'घरेलू हवाई टिकट', 'ದೇಶೀಯ ವಿಮಾನ ಟಿಕೆಟ್'],
+    summary: ['Domestic flight reservations.', 'घरेलू उड़ान आरक्षण।', 'ದೇಶೀಯ ವಿಮಾನ ಕಾಯ್ದಿರಿಸುವಿಕೆ.'],
+    body: ['Tell us where you are going and when. We look at the available flights, explain the difference between fare types, and send you options to choose from before anything is booked.', 'हमें बताइए कि आपको कहाँ और कब जाना है। हम उपलब्ध उड़ानें देखते हैं, किरायों का अंतर समझाते हैं और बुकिंग से पहले आपको विकल्प भेजते हैं।', 'ನೀವು ಎಲ್ಲಿಗೆ, ಯಾವಾಗ ಹೋಗಬೇಕು ಎಂದು ತಿಳಿಸಿ. ಲಭ್ಯವಿರುವ ವಿಮಾನಗಳನ್ನು ನೋಡಿ, ದರಗಳ ವ್ಯತ್ಯಾಸವನ್ನು ವಿವರಿಸಿ, ಬುಕಿಂಗ್‌ಗೆ ಮೊದಲು ನಿಮಗೆ ಆಯ್ಕೆಗಳನ್ನು ಕಳುಹಿಸುತ್ತೇವೆ.'],
+    helps: [
+      ['One-way, return and multi-city journeys', 'एकतरफ़ा, वापसी और कई शहरों की यात्रा', 'ಏಕಮುಖ, ಹೋಗಿ-ಬರುವ ಮತ್ತು ಬಹು-ನಗರ ಪ್ರಯಾಣ'],
+      ['Family and group travel', 'परिवार और समूह यात्रा', 'ಕುಟುಂಬ ಮತ್ತು ಗುಂಪು ಪ್ರಯಾಣ'],
+      ['Baggage, seat and meal requests', 'सामान, सीट और भोजन के अनुरोध', 'ಲಗೇಜ್, ಆಸನ ಮತ್ತು ಊಟದ ವಿನಂತಿಗಳು'],
+      ['Help with date changes and cancellations under airline rules', 'एयरलाइन नियमों के अनुसार तारीख़ बदलने और रद्द करने में मदद', 'ವಿಮಾನಯಾನ ನಿಯಮಗಳಂತೆ ದಿನಾಂಕ ಬದಲಾವಣೆ ಮತ್ತು ರದ್ದತಿಗೆ ನೆರವು'],
+    ],
+  },
+  {
+    slug: 'international-air-ticketing', image: 'terminal', shared: { group: 'air', category: 'air' },
+    name: ['International Air Ticketing', 'अंतरराष्ट्रीय हवाई टिकट', 'ಅಂತರರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ಟಿಕೆಟ್'],
+    summary: ['International flight reservations.', 'अंतरराष्ट्रीय उड़ान आरक्षण।', 'ಅಂತರರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ಕಾಯ್ದಿರಿಸುವಿಕೆ.'],
+    body: ['An international ticket is more than a fare. We check layovers, baggage rules and transit requirements with you, so the itinerary you choose is one you can actually travel on.', 'अंतरराष्ट्रीय टिकट केवल किराया नहीं है। हम रुकने का समय, सामान के नियम और ट्रांज़िट की शर्तें आपके साथ जाँचते हैं, ताकि आप वही यात्रा चुनें जो सचमुच संभव हो।', 'ಅಂತರರಾಷ್ಟ್ರೀಯ ಟಿಕೆಟ್ ಎಂದರೆ ಕೇವಲ ದರವಲ್ಲ. ನಿಲುಗಡೆ ಸಮಯ, ಲಗೇಜ್ ನಿಯಮ ಮತ್ತು ಟ್ರಾನ್ಸಿಟ್ ಷರತ್ತುಗಳನ್ನು ನಿಮ್ಮೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ, ನೀವು ಆರಿಸುವ ಪ್ರಯಾಣ ನಿಜಕ್ಕೂ ಸಾಧ್ಯವಾಗುವಂತೆ ನೋಡಿಕೊಳ್ಳುತ್ತೇವೆ.'],
+    helps: [
+      ['Route and connection planning', 'मार्ग और कनेक्शन की योजना', 'ಮಾರ್ಗ ಮತ್ತು ಸಂಪರ್ಕ ವಿಮಾನಗಳ ಯೋಜನೆ'],
+      ['Student, family and business travel', 'छात्र, परिवार और व्यावसायिक यात्रा', 'ವಿದ್ಯಾರ್ಥಿ, ಕುಟುಂಬ ಮತ್ತು ವ್ಯವಹಾರ ಪ್ರಯಾಣ'],
+      ['Guidance on baggage and transit rules', 'सामान और ट्रांज़िट नियमों की जानकारी', 'ಲಗೇಜ್ ಮತ್ತು ಟ್ರಾನ್ಸಿಟ್ ನಿಯಮಗಳ ಮಾರ್ಗದರ್ಶನ'],
+      ['Coordination with visa and insurance needs', 'वीज़ा और बीमा की ज़रूरतों के साथ तालमेल', 'ವೀಸಾ ಮತ್ತು ವಿಮೆ ಅಗತ್ಯಗಳೊಂದಿಗೆ ಹೊಂದಾಣಿಕೆ'],
+    ],
+  },
+  {
+    slug: 'domestic-holiday-packages', image: 'kerala', shared: { group: 'holidays', category: 'holiday' },
+    name: ['Domestic Holiday Packages', 'घरेलू हॉलिडे पैकेज', 'ದೇಶೀಯ ಪ್ರವಾಸ ಪ್ಯಾಕೇಜ್‌ಗಳು'],
+    summary: ['Domestic tours, from the backwaters to the Himalaya.', 'घरेलू टूर, बैकवॉटर से हिमालय तक।', 'ದೇಶೀಯ ಪ್ರವಾಸ, ಹಿನ್ನೀರಿನಿಂದ ಹಿಮಾಲಯದವರೆಗೆ.'],
+    body: ['We plan holidays around the people travelling: their pace, their budget and the time they have. Transport, stays and sightseeing are put together in one itinerary for you to review.', 'हम यात्रियों की गति, बजट और समय के अनुसार छुट्टियाँ तैयार करते हैं। परिवहन, ठहरना और दर्शनीय स्थल एक ही यात्रा-कार्यक्रम में आपके सामने रखे जाते हैं।', 'ಪ್ರಯಾಣಿಕರ ವೇಗ, ಬಜೆಟ್ ಮತ್ತು ಸಮಯಕ್ಕೆ ತಕ್ಕಂತೆ ಪ್ರವಾಸ ಯೋಜಿಸುತ್ತೇವೆ. ಸಾರಿಗೆ, ವಾಸ್ತವ್ಯ ಮತ್ತು ಸ್ಥಳ ವೀಕ್ಷಣೆ ಎಲ್ಲವನ್ನೂ ಒಂದೇ ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ ನಿಮ್ಮ ಮುಂದಿಡುತ್ತೇವೆ.'],
+    helps: [
+      ['Family holidays and honeymoons', 'पारिवारिक छुट्टियाँ और हनीमून', 'ಕುಟುಂಬ ಪ್ರವಾಸ ಮತ್ತು ಮಧುಚಂದ್ರ'],
+      ['Pilgrimage and heritage tours', 'तीर्थ और विरासत यात्राएँ', 'ತೀರ್ಥಯಾತ್ರೆ ಮತ್ತು ಪರಂಪರೆ ಪ್ರವಾಸ'],
+      ['School, college and group tours', 'स्कूल, कॉलेज और समूह यात्राएँ', 'ಶಾಲೆ, ಕಾಲೇಜು ಮತ್ತು ಗುಂಪು ಪ್ರವಾಸ'],
+      ['Itineraries built to your dates', 'आपकी तारीख़ों के अनुसार कार्यक्रम', 'ನಿಮ್ಮ ದಿನಾಂಕಗಳಿಗೆ ತಕ್ಕ ಕಾರ್ಯಕ್ರಮ'],
+    ],
+  },
+  {
+    slug: 'international-holiday-packages', image: 'santorini', shared: { group: 'holidays', category: 'holiday' },
+    name: ['International Holiday Packages', 'अंतरराष्ट्रीय हॉलिडे पैकेज', 'ಅಂತರರಾಷ್ಟ್ರೀಯ ಪ್ರವಾಸ ಪ್ಯಾಕೇಜ್‌ಗಳು'],
+    summary: ['International tours with flights, stays and visa guidance in one plan.', 'अंतरराष्ट्रीय टूर: उड़ान, होटल और वीज़ा मार्गदर्शन एक ही योजना में।', 'ಅಂತರರಾಷ್ಟ್ರೀಯ ಪ್ರವಾಸ: ವಿಮಾನ, ವಾಸ್ತವ್ಯ ಮತ್ತು ವೀಸಾ ಮಾರ್ಗದರ್ಶನ ಒಂದೇ ಯೋಜನೆಯಲ್ಲಿ.'],
+    body: ['Share the destination you have in mind, or describe the kind of holiday you want. We suggest a route, set out what is included and what is not, and list the documents you will need.', 'अपनी पसंद का देश बताइए, या यह कि कैसी छुट्टी चाहिए। हम मार्ग सुझाते हैं, स्पष्ट करते हैं कि क्या शामिल है और क्या नहीं, और ज़रूरी दस्तावेज़ों की सूची देते हैं।', 'ನಿಮ್ಮ ಇಷ್ಟದ ದೇಶವನ್ನು ಅಥವಾ ಬೇಕಾದ ಪ್ರವಾಸದ ಬಗೆಯನ್ನು ತಿಳಿಸಿ. ನಾವು ಮಾರ್ಗ ಸೂಚಿಸಿ, ಏನು ಸೇರಿದೆ, ಏನು ಸೇರಿಲ್ಲ ಎಂದು ಸ್ಪಷ್ಟಪಡಿಸಿ, ಬೇಕಾದ ದಾಖಲೆಗಳ ಪಟ್ಟಿ ನೀಡುತ್ತೇವೆ.'],
+    helps: [
+      ['Destination and season advice', 'गंतव्य और मौसम की सलाह', 'ಸ್ಥಳ ಮತ್ತು ಋತುವಿನ ಸಲಹೆ'],
+      ['Flights, stays and local transfers', 'उड़ान, ठहरना और स्थानीय परिवहन', 'ವಿಮಾನ, ವಾಸ್ತವ್ಯ ಮತ್ತು ಸ್ಥಳೀಯ ಸಾರಿಗೆ'],
+      ['Family, couple and group itineraries', 'परिवार, जोड़े और समूह के कार्यक्रम', 'ಕುಟುಂಬ, ದಂಪತಿ ಮತ್ತು ಗುಂಪು ಕಾರ್ಯಕ್ರಮ'],
+      ['Visa document checklist', 'वीज़ा दस्तावेज़ों की सूची', 'ವೀಸಾ ದಾಖಲೆಗಳ ಪಟ್ಟಿ'],
+    ],
+  },
+  {
+    slug: 'hotel-resort-reservations', image: 'island', shared: { group: 'holidays', category: 'hotel' },
+    name: ['Hotel and Resort Reservations', 'होटल और रिसॉर्ट बुकिंग', 'ಹೋಟೆಲ್ ಮತ್ತು ರೆಸಾರ್ಟ್ ಕಾಯ್ದಿರಿಸುವಿಕೆ'],
+    summary: ['Hotels, resorts and accommodation.', 'होटल, रिसॉर्ट और आवास।', 'ಹೋಟೆಲ್, ರೆಸಾರ್ಟ್ ಮತ್ತು ವಸತಿ.'],
+    body: ['From a single night near the airport to a week at a resort, we shortlist places that suit your purpose and tell you what the rate covers before you confirm.', 'हवाई अड्डे के पास एक रात से लेकर रिसॉर्ट में पूरे सप्ताह तक, हम आपकी ज़रूरत के अनुसार विकल्प चुनते हैं और पुष्टि से पहले बताते हैं कि दर में क्या शामिल है।', 'ವಿಮಾನ ನಿಲ್ದಾಣದ ಬಳಿ ಒಂದು ರಾತ್ರಿಯಿಂದ ರೆಸಾರ್ಟ್‌ನಲ್ಲಿ ಒಂದು ವಾರದವರೆಗೆ, ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ಸರಿಹೊಂದುವ ಸ್ಥಳಗಳನ್ನು ಆರಿಸಿ, ದರದಲ್ಲಿ ಏನು ಸೇರಿದೆ ಎಂದು ಮೊದಲೇ ತಿಳಿಸುತ್ತೇವೆ.'],
+    helps: [
+      ['Business, leisure and family stays', 'व्यवसाय, अवकाश और परिवार के लिए ठहरना', 'ವ್ಯವಹಾರ, ವಿಹಾರ ಮತ್ತು ಕುಟುಂಬ ವಾಸ್ತವ್ಯ'],
+      ['Resorts and holiday homes', 'रिसॉर्ट और हॉलिडे होम', 'ರೆಸಾರ್ಟ್ ಮತ್ತು ಹಾಲಿಡೇ ಹೋಮ್'],
+      ['Group and event room blocks', 'समूह और कार्यक्रमों के लिए कमरे', 'ಗುಂಪು ಮತ್ತು ಸಮಾರಂಭಗಳಿಗೆ ಕೊಠಡಿಗಳು'],
+      ['Special requests passed to the hotel', 'विशेष अनुरोध होटल तक पहुँचाना', 'ವಿಶೇಷ ವಿನಂತಿಗಳನ್ನು ಹೋಟೆಲ್‌ಗೆ ತಲುಪಿಸುವುದು'],
+    ],
+  },
+  {
+    slug: 'corporate-travel-management', image: 'business', shared: { group: 'business', category: 'corporate' },
+    name: ['Corporate Travel Management', 'कॉर्पोरेट यात्रा प्रबंधन', 'ಕಾರ್ಪೊರೇಟ್ ಪ್ರಯಾಣ ನಿರ್ವಹಣೆ'],
+    summary: ['Business travel management.', 'व्यावसायिक यात्रा प्रबंधन।', 'ವ್ಯವಹಾರ ಪ್ರಯಾಣ ನಿರ್ವಹಣೆ.'],
+    body: ['We coordinate travel for teams, visits, meetings and events. Agree a way of working with us once, and your staff can send each new requirement to the same place.', 'हम टीमों, दौरों, बैठकों और आयोजनों की यात्रा का समन्वय करते हैं। कार्यप्रणाली एक बार तय कीजिए, फिर आपके कर्मचारी हर नई ज़रूरत एक ही जगह भेज सकते हैं।', 'ತಂಡಗಳು, ಭೇಟಿಗಳು, ಸಭೆಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳ ಪ್ರಯಾಣವನ್ನು ಸಂಯೋಜಿಸುತ್ತೇವೆ. ಕಾರ್ಯವಿಧಾನವನ್ನು ಒಮ್ಮೆ ನಿರ್ಧರಿಸಿದರೆ, ನಿಮ್ಮ ಸಿಬ್ಬಂದಿ ಪ್ರತಿ ಅಗತ್ಯವನ್ನೂ ಒಂದೇ ಕಡೆಗೆ ಕಳುಹಿಸಬಹುದು.'],
+    helps: [
+      ['Flights, hotels and ground transport together', 'उड़ान, होटल और स्थानीय परिवहन एक साथ', 'ವಿಮಾನ, ಹೋಟೆಲ್ ಮತ್ತು ಸ್ಥಳೀಯ ಸಾರಿಗೆ ಒಟ್ಟಿಗೆ'],
+      ['Meetings, conferences and events', 'बैठकें, सम्मेलन और आयोजन', 'ಸಭೆ, ಸಮ್ಮೇಳನ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳು'],
+      ['Institutional and staff group travel', 'संस्थागत और कर्मचारी समूह यात्रा', 'ಸಾಂಸ್ಥಿಕ ಮತ್ತು ಸಿಬ್ಬಂದಿ ಗುಂಪು ಪ್ರಯಾಣ'],
+      ['Changes handled by a person who knows the booking', 'बदलाव वही व्यक्ति सँभाले जो बुकिंग जानता है', 'ಬುಕಿಂಗ್ ತಿಳಿದ ವ್ಯಕ್ತಿಯಿಂದಲೇ ಬದಲಾವಣೆ ನಿರ್ವಹಣೆ'],
+    ],
+  },
+  {
+    slug: 'visa-documentation-assistance', image: 'visa', shared: { group: 'documents', category: 'visa' },
+    name: ['Visa Documentation Assistance', 'वीज़ा दस्तावेज़ सहायता', 'ವೀಸಾ ದಾಖಲೆ ನೆರವು'],
+    summary: ['Visa documentation and application assistance.', 'वीज़ा दस्तावेज़ और आवेदन सहायता।', 'ವೀಸಾ ದಾಖಲೆ ಮತ್ತು ಅರ್ಜಿ ನೆರವು.'],
+    body: ['We explain which documents are asked for, help you fill in the forms and review the file before you submit it. The decision always rests with the embassy or consulate, and no one can guarantee an approval.', 'हम बताते हैं कि कौन-से दस्तावेज़ चाहिए, फ़ॉर्म भरने में मदद करते हैं और जमा करने से पहले फ़ाइल जाँचते हैं। निर्णय हमेशा दूतावास या वाणिज्य दूतावास का होता है और स्वीकृति की गारंटी कोई नहीं दे सकता।', 'ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು ಎಂದು ವಿವರಿಸಿ, ಅರ್ಜಿ ತುಂಬಲು ನೆರವಾಗಿ, ಸಲ್ಲಿಸುವ ಮೊದಲು ಕಡತವನ್ನು ಪರಿಶೀಲಿಸುತ್ತೇವೆ. ಅಂತಿಮ ನಿರ್ಧಾರ ರಾಯಭಾರ ಕಚೇರಿ ಅಥವಾ ಕಾನ್ಸುಲೇಟ್‌ನದು; ಅನುಮೋದನೆಯನ್ನು ಯಾರೂ ಖಾತರಿಪಡಿಸಲಾಗದು.'],
+    helps: [
+      ['Tourist, business and visit visas', 'पर्यटक, व्यवसाय और मुलाक़ात वीज़ा', 'ಪ್ರವಾಸಿ, ವ್ಯವಹಾರ ಮತ್ತು ಭೇಟಿ ವೀಸಾ'],
+      ['Document checklist for your destination', 'आपके गंतव्य के लिए दस्तावेज़ सूची', 'ನಿಮ್ಮ ಸ್ಥಳಕ್ಕೆ ಬೇಕಾದ ದಾಖಲೆಗಳ ಪಟ್ಟಿ'],
+      ['Form filling and appointment guidance', 'फ़ॉर्म भरने और अपॉइंटमेंट में मार्गदर्शन', 'ಅರ್ಜಿ ತುಂಬಲು ಮತ್ತು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗೆ ಮಾರ್ಗದರ್ಶನ'],
+      ['Review before submission', 'जमा करने से पहले जाँच', 'ಸಲ್ಲಿಸುವ ಮೊದಲು ಪರಿಶೀಲನೆ'],
+    ],
+  },
+  {
+    slug: 'passport-assistance', image: 'passport', shared: { group: 'documents', category: 'passport' },
+    name: ['Passport Assistance', 'पासपोर्ट सहायता', 'ಪಾಸ್‌ಪೋರ್ಟ್ ನೆರವು'],
+    summary: ['Passport application and renewal assistance.', 'पासपोर्ट आवेदन और नवीनीकरण सहायता।', 'ಪಾಸ್‌ಪೋರ್ಟ್ ಅರ್ಜಿ ಮತ್ತು ನವೀಕರಣ ನೆರವು.'],
+    body: ['We guide you through the government application: which category applies, which papers to carry and how to book an appointment. Passports are issued only by the passport authorities.', 'हम सरकारी आवेदन की प्रक्रिया में मार्गदर्शन करते हैं: कौन-सी श्रेणी लागू है, कौन-से काग़ज़ ले जाने हैं और अपॉइंटमेंट कैसे लेना है। पासपोर्ट केवल पासपोर्ट प्राधिकरण ही जारी करता है।', 'ಸರ್ಕಾರಿ ಅರ್ಜಿ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತೇವೆ: ಯಾವ ವರ್ಗ ಅನ್ವಯಿಸುತ್ತದೆ, ಯಾವ ದಾಖಲೆ ಒಯ್ಯಬೇಕು, ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಹೇಗೆ ಪಡೆಯಬೇಕು. ಪಾಸ್‌ಪೋರ್ಟ್ ನೀಡುವುದು ಪಾಸ್‌ಪೋರ್ಟ್ ಪ್ರಾಧಿಕಾರ ಮಾತ್ರ.'],
+    helps: [
+      ['New applications and renewals', 'नया आवेदन और नवीनीकरण', 'ಹೊಸ ಅರ್ಜಿ ಮತ್ತು ನವೀಕರಣ'],
+      ['Applications for children', 'बच्चों के लिए आवेदन', 'ಮಕ್ಕಳ ಅರ್ಜಿಗಳು'],
+      ['Changes of name or address', 'नाम या पते में बदलाव', 'ಹೆಸರು ಅಥವಾ ವಿಳಾಸ ಬದಲಾವಣೆ'],
+      ['Appointment and document guidance', 'अपॉइंटमेंट और दस्तावेज़ मार्गदर्शन', 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮತ್ತು ದಾಖಲೆ ಮಾರ್ಗದರ್ಶನ'],
+    ],
+  },
+  {
+    slug: 'bus-reservations', image: 'bus', shared: { group: 'ground', category: 'bus' },
+    name: ['Bus Reservations', 'बस बुकिंग', 'ಬಸ್ ಕಾಯ್ದಿರಿಸುವಿಕೆ'],
+    summary: ['Seats and sleepers on intercity routes.', 'शहरों के बीच सीट और स्लीपर बुकिंग।', 'ನಗರಗಳ ನಡುವಿನ ಆಸನ ಮತ್ತು ಸ್ಲೀಪರ್ ಬುಕಿಂಗ್.'],
+    body: ['We check operators, timings and boarding points for your route and share the choices with you, for one traveller or a full group.', 'हम आपके मार्ग के लिए बस संचालक, समय और बोर्डिंग स्थान देखकर विकल्प बताते हैं, चाहे एक यात्री हो या पूरा समूह।', 'ನಿಮ್ಮ ಮಾರ್ಗದ ಬಸ್ ಸಂಸ್ಥೆಗಳು, ಸಮಯ ಮತ್ತು ಹತ್ತುವ ಸ್ಥಳಗಳನ್ನು ನೋಡಿ ಆಯ್ಕೆಗಳನ್ನು ತಿಳಿಸುತ್ತೇವೆ, ಒಬ್ಬ ಪ್ರಯಾಣಿಕರಿಗಾಗಲಿ, ಇಡೀ ಗುಂಪಿಗಾಗಲಿ.'],
+    helps: [
+      ['Seater and sleeper coaches', 'सीटर और स्लीपर कोच', 'ಆಸನ ಮತ್ತು ಸ್ಲೀಪರ್ ಕೋಚ್'],
+      ['Convenient boarding points', 'सुविधाजनक बोर्डिंग स्थान', 'ಅನುಕೂಲಕರ ಹತ್ತುವ ಸ್ಥಳ'],
+      ['Group bookings and coach hire enquiries', 'समूह बुकिंग और बस किराए की पूछताछ', 'ಗುಂಪು ಬುಕಿಂಗ್ ಮತ್ತು ಬಸ್ ಬಾಡಿಗೆ ವಿಚಾರಣೆ'],
+    ],
+  },
+  {
+    slug: 'train-reservations', image: 'train', shared: { group: 'ground', category: 'train' },
+    name: ['Train Reservations', 'ट्रेन आरक्षण', 'ರೈಲು ಕಾಯ್ದಿರಿಸುವಿಕೆ'],
+    summary: ['Help choosing trains, classes and dates.', 'ट्रेन, श्रेणी और तारीख़ चुनने में मदद।', 'ರೈಲು, ದರ್ಜೆ ಮತ್ತು ದಿನಾಂಕ ಆಯ್ಕೆಗೆ ನೆರವು.'],
+    body: ['Tell us your route and dates and we will help you compare trains and classes. Seats depend on railway availability, and railway rules apply to every ticket.', 'अपना मार्ग और तारीख़ बताइए, हम ट्रेनों और श्रेणियों की तुलना में मदद करेंगे। सीट रेलवे की उपलब्धता पर निर्भर है और हर टिकट पर रेलवे के नियम लागू होते हैं।', 'ನಿಮ್ಮ ಮಾರ್ಗ ಮತ್ತು ದಿನಾಂಕ ತಿಳಿಸಿ; ರೈಲು ಮತ್ತು ದರ್ಜೆಗಳ ಹೋಲಿಕೆಗೆ ನೆರವಾಗುತ್ತೇವೆ. ಆಸನಗಳು ರೈಲ್ವೆ ಲಭ್ಯತೆಯನ್ನು ಅವಲಂಬಿಸಿವೆ; ಪ್ರತಿ ಟಿಕೆಟ್‌ಗೂ ರೈಲ್ವೆ ನಿಯಮಗಳು ಅನ್ವಯಿಸುತ್ತವೆ.'],
+    helps: [
+      ['Train and class comparison', 'ट्रेन और श्रेणी की तुलना', 'ರೈಲು ಮತ್ತು ದರ್ಜೆ ಹೋಲಿಕೆ'],
+      ['Advance planning for busy dates', 'व्यस्त तारीख़ों के लिए पहले से योजना', 'ದಟ್ಟಣೆಯ ದಿನಗಳಿಗೆ ಮುಂಚಿತ ಯೋಜನೆ'],
+      ['Family and group journeys', 'परिवार और समूह यात्रा', 'ಕುಟುಂಬ ಮತ್ತು ಗುಂಪು ಪ್ರಯಾಣ'],
+    ],
+  },
+  {
+    slug: 'car-rentals', image: 'road', shared: { group: 'ground', category: 'car' },
+    name: ['Car Rentals', 'कार किराया', 'ಕಾರು ಬಾಡಿಗೆ'],
+    summary: ['Local and outstation vehicle arrangements.', 'स्थानीय और बाहरी यात्रा के लिए वाहन व्यवस्था।', 'ಸ್ಥಳೀಯ ಮತ್ತು ಹೊರ ಊರಿನ ವಾಹನ ವ್ಯವಸ್ಥೆ.'],
+    body: ['Let us know the route, the number of passengers and the luggage you carry. We arrange a suitable vehicle and confirm the terms, including distance and waiting charges, before you travel.', 'मार्ग, यात्रियों की संख्या और सामान बताइए। हम उपयुक्त वाहन की व्यवस्था करते हैं और यात्रा से पहले दूरी तथा प्रतीक्षा शुल्क सहित शर्तें स्पष्ट करते हैं।', 'ಮಾರ್ಗ, ಪ್ರಯಾಣಿಕರ ಸಂಖ್ಯೆ ಮತ್ತು ಲಗೇಜ್ ತಿಳಿಸಿ. ಸೂಕ್ತ ವಾಹನ ವ್ಯವಸ್ಥೆ ಮಾಡಿ, ದೂರ ಮತ್ತು ಕಾಯುವ ಶುಲ್ಕ ಸೇರಿದಂತೆ ಷರತ್ತುಗಳನ್ನು ಮೊದಲೇ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.'],
+    helps: [
+      ['Airport and station transfers', 'हवाई अड्डे और स्टेशन से पिकअप-ड्रॉप', 'ವಿಮಾನ ಮತ್ತು ರೈಲು ನಿಲ್ದಾಣಕ್ಕೆ ಪಿಕಪ್-ಡ್ರಾಪ್'],
+      ['Local and outstation hire', 'स्थानीय और बाहरी यात्रा', 'ಸ್ಥಳೀಯ ಮತ್ತು ಹೊರ ಊರಿನ ಪ್ರಯಾಣ'],
+      ['Larger vehicles for groups', 'समूह के लिए बड़े वाहन', 'ಗುಂಪುಗಳಿಗೆ ದೊಡ್ಡ ವಾಹನಗಳು'],
+    ],
+  },
+  {
+    slug: 'destination-management', image: 'consultation', shared: { group: 'business', category: 'destination' },
+    name: ['Destination Management', 'डेस्टिनेशन मैनेजमेंट', 'ಡೆಸ್ಟಿನೇಷನ್ ಮ್ಯಾನೇಜ್‌ಮೆಂಟ್'],
+    summary: ['Travel planning and destination services.', 'यात्रा योजना और गंतव्य सेवाएँ।', 'ಪ್ರಯಾಣ ಯೋಜನೆ ಮತ್ತು ತಾಣ ಸೇವೆಗಳು.'],
+    body: ['When a group arrives, many small things have to happen on time. We plan the movement, stays, sightseeing and local coordination as one programme.', 'जब कोई समूह आता है तो कई छोटी बातें समय पर होनी चाहिए। हम आवागमन, ठहरना, दर्शनीय स्थल और स्थानीय समन्वय एक ही कार्यक्रम में जोड़ते हैं।', 'ಗುಂಪು ಬಂದಾಗ ಅನೇಕ ಸಣ್ಣ ಕೆಲಸಗಳು ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಆಗಬೇಕು. ಸಂಚಾರ, ವಾಸ್ತವ್ಯ, ಸ್ಥಳ ವೀಕ್ಷಣೆ ಮತ್ತು ಸ್ಥಳೀಯ ಸಂಯೋಜನೆಯನ್ನು ಒಂದೇ ಕಾರ್ಯಕ್ರಮವಾಗಿ ಯೋಜಿಸುತ್ತೇವೆ.'],
+    helps: [
+      ['Group arrivals and transfers', 'समूह का आगमन और ट्रांसफ़र', 'ಗುಂಪುಗಳ ಆಗಮನ ಮತ್ತು ಸಂಚಾರ'],
+      ['Sightseeing and local guides', 'दर्शनीय स्थल और स्थानीय गाइड', 'ಸ್ಥಳ ವೀಕ್ಷಣೆ ಮತ್ತು ಸ್ಥಳೀಯ ಮಾರ್ಗದರ್ಶಕರು'],
+      ['Venues for meetings and events', 'बैठकों और आयोजनों के स्थल', 'ಸಭೆ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳ ಸ್ಥಳಗಳು'],
+    ],
+  },
+  {
+    slug: 'travel-insurance-assistance', image: 'pangong', shared: { group: 'documents', category: 'insurance' },
+    name: ['Travel Insurance Assistance', 'यात्रा बीमा सहायता', 'ಪ್ರಯಾಣ ವಿಮಾ ನೆರವು'],
+    summary: ['Travel insurance assistance.', 'यात्रा बीमा सहायता।', 'ಪ್ರಯಾಣ ವಿಮಾ ನೆರವು.'],
+    body: ['We help you see what a travel policy covers, what it leaves out and whether your visa requires one. The policy is issued by the insurer, and its wording decides every claim.', 'हम समझाते हैं कि यात्रा पॉलिसी में क्या शामिल है, क्या नहीं और क्या आपके वीज़ा के लिए यह ज़रूरी है। पॉलिसी बीमा कंपनी जारी करती है और हर दावा उसकी शर्तों से तय होता है।', 'ಪ್ರಯಾಣ ಪಾಲಿಸಿಯಲ್ಲಿ ಏನು ಸೇರಿದೆ, ಏನು ಇಲ್ಲ, ನಿಮ್ಮ ವೀಸಾಗೆ ಅದು ಕಡ್ಡಾಯವೇ ಎಂದು ತಿಳಿಸುತ್ತೇವೆ. ಪಾಲಿಸಿ ನೀಡುವುದು ವಿಮಾ ಕಂಪನಿ; ಪ್ರತಿ ಕ್ಲೇಮ್ ಅದರ ಷರತ್ತುಗಳಂತೆ ನಿರ್ಧಾರವಾಗುತ್ತದೆ.'],
+    helps: [
+      ['Cover for individuals, families and groups', 'व्यक्ति, परिवार और समूह के लिए बीमा', 'ವ್ಯಕ್ತಿ, ಕುಟುಂಬ ಮತ್ತು ಗುಂಪಿಗೆ ವಿಮೆ'],
+      ['Policies that meet visa requirements', 'वीज़ा शर्तों के अनुरूप पॉलिसी', 'ವೀಸಾ ಷರತ್ತುಗಳಿಗೆ ಸರಿಹೊಂದುವ ಪಾಲಿಸಿ'],
+      ['Explanation of what is excluded', 'क्या शामिल नहीं है, इसकी जानकारी', 'ಯಾವುದು ಸೇರಿಲ್ಲ ಎಂಬ ವಿವರಣೆ'],
+    ],
+  },
+];
