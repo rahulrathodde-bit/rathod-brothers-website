@@ -144,11 +144,11 @@ async function formTests() {
       const [tab] = await Promise.all([ctx.waitForEvent('page'), send.click()]);
       await p.locator('[role=status] h3').waitFor();
       const link = (await p.locator('[role=status] a.btn-gold').getAttribute('href')) ?? '', text = decodeURIComponent(link.split('?text=')[1] ?? '');
-      check(link.startsWith('https://wa.me/919867339454?text=') && opened.includes(link), `${where}: WhatsApp opens at our number`);
+      check(link.startsWith('https://wa.me/919373916454?text=') && opened.includes(link), `${where}: WhatsApp opens at our number`);
       for (const [k, v] of Object.entries(inputs[form])) if (!v.startsWith('#') && !/^[a-z]+$/.test(v)) check(text.includes(v), `${where}: ${k} is in the message`);
       check(text.split('\n').length === Object.keys(inputs[form]).length + 2 && !/undefined|o_/.test(text), `${where}: the message has one line for each answer`);
       const mail = (await p.locator('[role=status] a[href^=mailto]').getAttribute('href')) ?? '';
-      check(mail.startsWith('mailto:Kumar@rathodbrothers.com?subject=') && decodeURIComponent(mail).includes(inputs[form].name), `${where}: the same message can go by email`);
+      check(mail.startsWith('mailto:kumar.rathod001986@gmail.com?subject=') && decodeURIComponent(mail).includes(inputs[form].name), `${where}: the same message can go by email`);
       await tab.close();
       await p.locator('[role=status] button').click();
       check(await p.locator(`#${form}-name`).inputValue() === '', `${where}: another enquiry starts empty`);
@@ -164,7 +164,7 @@ async function formTests() {
     await p.goto(`${BASE}/enquiry/general`, { waitUntil: 'networkidle' });
     await fill(p, 'general');
     await p.locator('main form button[type=submit]').click();
-    check(await until(() => p.url().startsWith('https://wa.me/919867339454')), 'WhatsApp opens in the same tab when new tabs are blocked');
+    check(await until(() => p.url().startsWith('https://wa.me/919373916454')), 'WhatsApp opens in the same tab when new tabs are blocked');
     await ctx.close();
   }
   { // Choices carried from a service or course page
@@ -239,7 +239,7 @@ async function interface_() {
   await q.locator('dialog[open] ul details[open] a').nth(1).tap();
   await q.waitForURL('**/travel/*');
   check(await until(async () => await q.locator('dialog[open]').count() === 0), 'the phone menu opens, navigates and closes');
-  check(await q.locator('a[href^="https://wa.me/919867339454"].fixed').isVisible(), 'floating WhatsApp button');
+  check(await q.locator('a[href^="https://wa.me/919373916454"].fixed').isVisible(), 'floating WhatsApp button');
   await m.close();
 }
 

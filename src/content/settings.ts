@@ -1,8 +1,8 @@
 /** Contact details and links used across the website. An empty value is not shown. */
 export const settings = {
-  phone: '+91 98673 39454',
-  whatsapp: '+91 98673 39454',
-  email: 'Kumar@rathodbrothers.com',
+  phone: '+91 93739 16454',
+  whatsapp: '+91 93739 16454',
+  email: 'kumar.rathod001986@gmail.com',
   facebook: '',
   instagram: '',
   linkedin: '',

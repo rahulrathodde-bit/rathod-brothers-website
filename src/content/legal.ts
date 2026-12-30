@@ -20,7 +20,7 @@ We use your details to answer your enquiry, prepare a quotation or admission inf
 Our staff who handle your enquiry, and the companies that carry the message, which are WhatsApp or the email providers. If you ask us to arrange a service, we share what is needed with the airline, hotel, insurer or other provider, after telling you.
 
 ## Your choices
-You may ask to see, correct or delete your information, or withdraw your consent, by writing to Kumar@rathodbrothers.com. You may also use this address for a complaint about how we handle your information.
+You may ask to see, correct or delete your information, or withdraw your consent, by writing to kumar.rathod001986@gmail.com. You may also use this address for a complaint about how we handle your information.
 
 ## How long we keep it
 We keep enquiries for as long as needed to deal with them and to meet legal duties, and then delete them.`,
@@ -37,7 +37,7 @@ We keep enquiries for as long as needed to deal with them and to meet legal duti
 आपकी पूछताछ सँभालने वाले हमारे कर्मचारी, और संदेश पहुँचाने वाली कंपनियाँ, यानी व्हाट्सऐप या ईमेल सेवा। यदि आप किसी सेवा की व्यवस्था चाहते हैं, तो आपको बताकर आवश्यक जानकारी एयरलाइन, होटल, बीमाकर्ता या अन्य प्रदाता को दी जाती है।
 
 ## आपके विकल्प
-आप Kumar@rathodbrothers.com पर लिखकर अपनी जानकारी देख, सुधार या हटवा सकते हैं, या सहमति वापस ले सकते हैं। शिकायत भी इसी पते पर भेज सकते हैं।
+आप kumar.rathod001986@gmail.com पर लिखकर अपनी जानकारी देख, सुधार या हटवा सकते हैं, या सहमति वापस ले सकते हैं। शिकायत भी इसी पते पर भेज सकते हैं।
 
 ## हम इसे कब तक रखते हैं
 पूछताछ के निपटारे और क़ानूनी दायित्वों के लिए जितना आवश्यक हो, उतने समय तक। उसके बाद इसे हटा दिया जाता है।`,
@@ -54,7 +54,7 @@ We keep enquiries for as long as needed to deal with them and to meet legal duti
 ನಿಮ್ಮ ವಿಚಾರಣೆ ನಿರ್ವಹಿಸುವ ನಮ್ಮ ಸಿಬ್ಬಂದಿ, ಮತ್ತು ಸಂದೇಶ ತಲುಪಿಸುವ ಸಂಸ್ಥೆಗಳು, ಅಂದರೆ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಅಥವಾ ಇಮೇಲ್ ಸೇವೆ. ಸೇವೆ ವ್ಯವಸ್ಥೆ ಮಾಡಲು ಕೋರಿದರೆ, ನಿಮಗೆ ತಿಳಿಸಿ ಅಗತ್ಯ ವಿವರಗಳನ್ನು ವಿಮಾನಯಾನ, ಹೋಟೆಲ್, ವಿಮೆ ಅಥವಾ ಇತರ ಸಂಸ್ಥೆಗೆ ನೀಡುತ್ತೇವೆ.
 
 ## ನಿಮ್ಮ ಆಯ್ಕೆಗಳು
-Kumar@rathodbrothers.com ಗೆ ಬರೆದು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ನೋಡಲು, ತಿದ್ದಲು, ಅಳಿಸಲು ಅಥವಾ ಒಪ್ಪಿಗೆ ಹಿಂಪಡೆಯಲು ಕೋರಬಹುದು. ದೂರುಗಳನ್ನೂ ಇದೇ ವಿಳಾಸಕ್ಕೆ ಕಳುಹಿಸಬಹುದು.
+kumar.rathod001986@gmail.com ಗೆ ಬರೆದು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ನೋಡಲು, ತಿದ್ದಲು, ಅಳಿಸಲು ಅಥವಾ ಒಪ್ಪಿಗೆ ಹಿಂಪಡೆಯಲು ಕೋರಬಹುದು. ದೂರುಗಳನ್ನೂ ಇದೇ ವಿಳಾಸಕ್ಕೆ ಕಳುಹಿಸಬಹುದು.
 
 ## ಎಷ್ಟು ಕಾಲ ಇಡುತ್ತೇವೆ
 ವಿಚಾರಣೆ ಪೂರೈಸಲು ಮತ್ತು ಕಾನೂನು ಕರ್ತವ್ಯಗಳಿಗೆ ಅಗತ್ಯವಿರುವಷ್ಟು ಕಾಲ ಮಾತ್ರ. ನಂತರ ಅಳಿಸುತ್ತೇವೆ.`,
@@ -146,7 +146,7 @@ We do not take payments through this website, so no refund arises from using it.
 Before you pay for a booking, we will tell you in writing which cancellation charges apply. Airlines, railways, hotels, bus operators, embassies and insurers set their own rules, and some fares and fees cannot be refunded.
 
 ## How to cancel
-Write to Kumar@rathodbrothers.com or send a WhatsApp message to +91 98673 39454 with your booking details. The date we receive your message is used to work out the charges.
+Write to kumar.rathod001986@gmail.com or send a WhatsApp message to +91 93739 16454 with your booking details. The date we receive your message is used to work out the charges.
 
 ## Refunds
 Where a refund is due, we pass it on after the provider releases it, less the charges we told you about at the time of booking.
@@ -160,7 +160,7 @@ Refund terms for course fees and product orders are given to you in writing befo
 भुगतान से पहले हम लिखित में बताएँगे कि रद्दीकरण पर कौन-से शुल्क लगेंगे। एयरलाइन, रेलवे, होटल, बस संचालक, दूतावास और बीमाकर्ता अपने नियम तय करते हैं और कुछ किराए व शुल्क वापस नहीं होते।
 
 ## रद्द कैसे करें
-बुकिंग विवरण के साथ Kumar@rathodbrothers.com पर लिखें या +91 98673 39454 पर व्हाट्सऐप भेजें। शुल्क की गणना आपका संदेश मिलने की तारीख़ से होगी।
+बुकिंग विवरण के साथ kumar.rathod001986@gmail.com पर लिखें या +91 93739 16454 पर व्हाट्सऐप भेजें। शुल्क की गणना आपका संदेश मिलने की तारीख़ से होगी।
 
 ## धनवापसी
 जहाँ धनवापसी बनती है, प्रदाता से राशि मिलने के बाद, बुकिंग के समय बताए गए शुल्क घटाकर, हम उसे आपको देते हैं।
@@ -174,7 +174,7 @@ Refund terms for course fees and product orders are given to you in writing befo
 ನೀವು ಪಾವತಿಸುವ ಮೊದಲು ಅನ್ವಯಿಸುವ ರದ್ದತಿ ಶುಲ್ಕವನ್ನು ಲಿಖಿತವಾಗಿ ತಿಳಿಸುತ್ತೇವೆ. ವಿಮಾನಯಾನ, ರೈಲ್ವೆ, ಹೋಟೆಲ್, ಬಸ್, ರಾಯಭಾರ ಕಚೇರಿ ಮತ್ತು ವಿಮೆ ಸಂಸ್ಥೆಗಳು ತಮ್ಮದೇ ನಿಯಮ ಹೊಂದಿವೆ; ಕೆಲವು ದರ ಮತ್ತು ಶುಲ್ಕ ಮರುಪಾವತಿಯಾಗುವುದಿಲ್ಲ.
 
 ## ರದ್ದು ಮಾಡುವುದು ಹೇಗೆ
-ಬುಕಿಂಗ್ ವಿವರಗಳೊಂದಿಗೆ Kumar@rathodbrothers.com ಗೆ ಬರೆಯಿರಿ ಅಥವಾ +91 98673 39454 ಗೆ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ. ನಿಮ್ಮ ಸಂದೇಶ ತಲುಪಿದ ದಿನಾಂಕದ ಆಧಾರದಲ್ಲಿ ಶುಲ್ಕ ಲೆಕ್ಕ ಹಾಕುತ್ತೇವೆ.
+ಬುಕಿಂಗ್ ವಿವರಗಳೊಂದಿಗೆ kumar.rathod001986@gmail.com ಗೆ ಬರೆಯಿರಿ ಅಥವಾ +91 93739 16454 ಗೆ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ. ನಿಮ್ಮ ಸಂದೇಶ ತಲುಪಿದ ದಿನಾಂಕದ ಆಧಾರದಲ್ಲಿ ಶುಲ್ಕ ಲೆಕ್ಕ ಹಾಕುತ್ತೇವೆ.
 
 ## ಮರುಪಾವತಿ
 ಮರುಪಾವತಿ ಸಲ್ಲಬೇಕಾದಲ್ಲಿ, ಸೇವಾ ಸಂಸ್ಥೆಯಿಂದ ಹಣ ಬಂದ ನಂತರ, ಬುಕಿಂಗ್ ವೇಳೆ ತಿಳಿಸಿದ ಶುಲ್ಕ ಕಳೆದು ನಿಮಗೆ ನೀಡುತ್ತೇವೆ.
