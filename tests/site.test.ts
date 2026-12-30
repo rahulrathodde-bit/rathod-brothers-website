@@ -80,7 +80,7 @@ async function crawl() {
   console.log(`crawl: ${seen.size} addresses, ${hashes.length} in-page links`);
 }
 
-const key = process.env.PAGES?.split(',') ?? ['/', '/about', '/businesses', '/businesses/holidays/kashmir', '/travel', '/travel/visa-documentation-assistance', '/education', '/education/diploma-airlines-travel-management', '/enterprises', '/enterprises/amul-distribution-retail', '/leadership', '/gallery', '/news', '/contact', '/enquiry/travel', '/enquiry/admission', '/enquiry/visa', '/enquiry/passport', '/enquiry/event', '/search?q=visa', '/legal/privacy', '/nope'];
+const key = process.env.PAGES?.split(',') ?? ['/', '/about', '/businesses', '/businesses/holidays/kashmir', '/travel', '/travel/visa-documentation-assistance', '/education', '/education/diploma-airlines-travel-management', '/enterprises', '/enterprises/amul-distribution-retail', '/history', '/leadership', '/gallery', '/news', '/contact', '/enquiry/travel', '/enquiry/admission', '/enquiry/visa', '/enquiry/passport', '/enquiry/event', '/search?q=visa', '/legal/privacy', '/nope'];
 async function layout() {
   const jobs = locales.flatMap((l) => key.map((p) => localPath(l, p)));
   await pool(jobs, 4, async (path) => {

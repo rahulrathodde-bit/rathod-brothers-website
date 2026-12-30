@@ -12,6 +12,8 @@ const rows = {
   travel: ['Travel Management', 'यात्रा प्रबंधन', 'ಪ್ರವಾಸ ನಿರ್ವಹಣೆ'],
   education: ['Education', 'शिक्षा', 'ಶಿಕ್ಷಣ'],
   enterprises: ['Enterprises', 'उद्यम', 'ಉದ್ಯಮಗಳು'],
+  history: ['History', 'इतिहास', 'ಇತಿಹಾಸ'],
+  historySteps: ['How we began', 'हमारी शुरुआत', 'ನಮ್ಮ ಆರಂಭ'],
   leadership: ['Leadership', 'नेतृत्व', 'ನಾಯಕತ್ವ'],
   gallery: ['Gallery', 'गैलरी', 'ಗ್ಯಾಲರಿ'],
   news: ['News & Updates', 'समाचार', 'ಸುದ್ದಿ'],

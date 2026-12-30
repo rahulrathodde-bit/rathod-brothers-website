@@ -44,7 +44,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const divisions = (await getBusinesses(locale)).map((b) => ({ label: b.block.name, path: b.path }));
   const nav: NavItem[] = [
     { label: t('home'), path: '/' },
-    { label: t('about'), path: '/about', children: [{ label: t('leadership'), path: '/leadership' }, { label: t('news'), path: '/news' }] },
+    { label: t('about'), path: '/about', children: [{ label: t('history'), path: '/history' }, { label: t('leadership'), path: '/leadership' }, { label: t('news'), path: '/news' }] },
     { label: t('hr_divisions'), path: '/businesses', children: [...divisions, ...kids(ventures.filter((v) => !['amul-distribution-retail', 'import-export'].includes(v.slug)), '/enterprises')] },
     { label: t('hr_services'), path: '/travel', children: kids(services, '/travel') },
     { label: t('hr_institute'), path: '/education', children: kids(courses, '/education') },

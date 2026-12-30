@@ -44,6 +44,13 @@ export const pages: SeedEntry[] = [
     seoDescription: ['Amul dairy distribution and retail, Premacha Chaha tea, agricultural products, import and export and business development.', 'अमूल डेयरी वितरण और रिटेल, प्रेमाचा चहा, कृषि उत्पाद, आयात-निर्यात और व्यवसाय विकास।', 'ಅಮುಲ್ ಡೈರಿ ವಿತರಣೆ ಮತ್ತು ಚಿಲ್ಲರೆ ಮಾರಾಟ, ಪ್ರೇಮಾಚಾ ಚಹಾ, ಕೃಷಿ ಉತ್ಪನ್ನ, ಆಮದು-ರಫ್ತು ಮತ್ತು ವ್ಯವಹಾರ ಅಭಿವೃದ್ಧಿ.'],
   },
   {
+    slug: 'history', image: 'sahyadri',
+    name: ['History', 'इतिहास', 'ಇತಿಹಾಸ'],
+    summary: ['Founded in Kolhapur in 2005, with a Pune office since 2022.', '2005 में कोल्हापुर में स्थापना, 2022 से पुणे में कार्यालय।', '2005ರಲ್ಲಿ ಕೊಲ್ಹಾಪುರದಲ್ಲಿ ಸ್ಥಾಪನೆ, 2022ರಿಂದ ಪುಣೆಯಲ್ಲಿ ಕಚೇರಿ.'],
+    seoTitle: ['History | Rathod Brothers', 'इतिहास | राठौड़ ब्रदर्स', 'ಇತಿಹಾಸ | ರಾಠೋಡ್ ಬ್ರದರ್ಸ್'],
+    seoDescription: ['How Rathod Brothers began in Kolhapur in 2005, the idea behind the company and the way we work.', 'राठौड़ ब्रदर्स की 2005 में कोल्हापुर से शुरुआत, कंपनी के पीछे का विचार और हमारे काम का तरीक़ा।', '2005ರಲ್ಲಿ ಕೊಲ್ಹಾಪುರದಲ್ಲಿ ರಾಠೋಡ್ ಬ್ರದರ್ಸ್ ಆರಂಭ, ಸಂಸ್ಥೆಯ ಹಿಂದಿನ ವಿಚಾರ ಮತ್ತು ನಮ್ಮ ಕೆಲಸದ ರೀತಿ.'],
+  },
+  {
     slug: 'leadership',
     name: ['Leadership', 'नेतृत्व', 'ನಾಯಕತ್ವ'],
     summary: ['The founder, the business heads and the team behind Rathod Brothers.', 'राठौड़ ब्रदर्स के संस्थापक, व्यवसाय प्रमुख और टीम।', 'ರಾಠೋಡ್ ಬ್ರದರ್ಸ್‌ನ ಸಂಸ್ಥಾಪಕರು, ವ್ಯವಹಾರ ಮುಖ್ಯಸ್ಥರು ಮತ್ತು ತಂಡ.'],
@@ -82,6 +89,66 @@ export const pages: SeedEntry[] = [
 ];
 
 export const blocks: SeedEntry[] = [
+  {
+    slug: 'history-2005', image: 'hemalu', shared: { year: '2005' },
+    name: ['Founded in Kolhapur', 'कोल्हापुर में स्थापना', 'ಕೊಲ್ಹಾಪುರದಲ್ಲಿ ಸ್ಥಾಪನೆ'],
+    body: ['Mr. Hemalu Rathod founded the company in Kolhapur on 13 January 2005.', 'श्री हेमलु राठौड़ ने 13 जनवरी 2005 को कोल्हापुर में कंपनी की स्थापना की।', 'ಶ್ರೀ ಹೇಮಲು ರಾಠೋಡ್ ಅವರು 13 ಜನವರಿ 2005ರಂದು ಕೊಲ್ಹಾಪುರದಲ್ಲಿ ಸಂಸ್ಥೆಯನ್ನು ಸ್ಥಾಪಿಸಿದರು.'],
+  },
+  {
+    slug: 'history-2006', image: 'kumar', shared: { year: '2006' },
+    name: ['Into the travel industry', 'यात्रा उद्योग में क़दम', 'ಪ್ರವಾಸ ಉದ್ಯಮಕ್ಕೆ ಹೆಜ್ಜೆ'],
+    body: ['Mr. Kumar Rathod joined the travel industry and started his education and career with Trade Wings Institute of Management.', 'श्री कुमार राठौड़ यात्रा उद्योग से जुड़े और ट्रेड विंग्स इंस्टिट्यूट ऑफ़ मैनेजमेंट के साथ अपनी शिक्षा और करियर की शुरुआत की।', 'ಶ್ರೀ ಕುಮಾರ್ ರಾಠೋಡ್ ಅವರು ಪ್ರವಾಸ ಉದ್ಯಮಕ್ಕೆ ಸೇರಿ, ಟ್ರೇಡ್ ವಿಂಗ್ಸ್ ಇನ್‌ಸ್ಟಿಟ್ಯೂಟ್ ಆಫ್ ಮ್ಯಾನೇಜ್‌ಮೆಂಟ್‌ನೊಂದಿಗೆ ತಮ್ಮ ಶಿಕ್ಷಣ ಮತ್ತು ವೃತ್ತಿಜೀವನ ಆರಂಭಿಸಿದರು.'],
+  },
+  {
+    slug: 'history-2022', image: 'chandrakant', shared: { year: '2022' },
+    name: ['First office in Pune', 'पुणे में पहला कार्यालय', 'ಪುಣೆಯಲ್ಲಿ ಮೊದಲ ಕಚೇರಿ'],
+    body: ['Mr. Chandrakant Rathod opened our first office in Pune, Maharashtra.', 'श्री चंद्रकांत राठौड़ ने पुणे, महाराष्ट्र में हमारा पहला कार्यालय खोला।', 'ಶ್ರೀ ಚಂದ್ರಕಾಂತ್ ರಾಠೋಡ್ ಅವರು ಮಹಾರಾಷ್ಟ್ರದ ಪುಣೆಯಲ್ಲಿ ನಮ್ಮ ಮೊದಲ ಕಚೇರಿ ತೆರೆದರು.'],
+  },
+  {
+    slug: 'history-belief', image: 'lounge',
+    name: ['Change for the better', 'बेहतरी के लिए बदलाव', 'ಉತ್ತಮಿಕೆಗಾಗಿ ಬದಲಾವಣೆ'],
+    body: [
+      'We strongly believe in change for the better, and we follow it in our work. We provide prompt, quality service with complete customer satisfaction.\n\nWe always offer unique destination concepts, which have been acknowledged as innovations in the Indian tourism industry. We plan and organise the most memorable trips.',
+      'हम बेहतरी के लिए बदलाव में पक्का विश्वास रखते हैं और अपने काम में इसका पालन करते हैं। हम तुरंत और अच्छी सेवा देते हैं, जिससे ग्राहक पूरी तरह संतुष्ट हों।\n\nहम हमेशा घूमने की जगहों के अनोखे विचार लाते हैं, जिन्हें भारतीय पर्यटन उद्योग में नवाचार माना गया है। हम सबसे यादगार यात्राओं की योजना और व्यवस्था करते हैं।',
+      'ಉತ್ತಮಿಕೆಗಾಗಿ ಬದಲಾವಣೆ ಎಂಬುದರಲ್ಲಿ ನಮಗೆ ದೃಢ ನಂಬಿಕೆಯಿದೆ, ಕೆಲಸದಲ್ಲಿ ಅದನ್ನೇ ಪಾಲಿಸುತ್ತೇವೆ. ಗ್ರಾಹಕರಿಗೆ ಸಂಪೂರ್ಣ ತೃಪ್ತಿ ನೀಡುವ ತ್ವರಿತ, ಗುಣಮಟ್ಟದ ಸೇವೆ ಒದಗಿಸುತ್ತೇವೆ.\n\nನಾವು ಸದಾ ವಿಶಿಷ್ಟ ಪ್ರವಾಸಿ ತಾಣಗಳ ಪರಿಕಲ್ಪನೆಗಳನ್ನು ನೀಡುತ್ತೇವೆ. ಭಾರತೀಯ ಪ್ರವಾಸೋದ್ಯಮದಲ್ಲಿ ಅವನ್ನು ಹೊಸತನವೆಂದು ಗುರುತಿಸಲಾಗಿದೆ. ಅತ್ಯಂತ ಸ್ಮರಣೀಯ ಪ್ರವಾಸಗಳನ್ನು ಯೋಜಿಸಿ ಏರ್ಪಡಿಸುತ್ತೇವೆ.',
+    ],
+  },
+  {
+    slug: 'history-idea', image: 'wing',
+    name: ['The idea came from the Wright brothers', 'विचार राइट बंधुओं से मिला', 'ರೈಟ್ ಸಹೋದರರಿಂದ ಬಂದ ವಿಚಾರ'],
+    body: [
+      'In 1903, at Kitty Hawk in North Carolina, Wilbur and Orville Wright made the first successful flight in a powered aeroplane.\n\nThe two brothers came from Dayton, Ohio, and had taught themselves mechanics. With their family and friends behind them, they changed the way the world travels. That is where the idea for Rathod Brothers came from.',
+      '1903 में नॉर्थ कैरोलाइना के किटी हॉक में विल्बर और ऑरविल राइट ने इंजन से चलने वाले हवाई जहाज़ की पहली सफल उड़ान भरी।\n\nदोनों भाई ओहायो के डेटन शहर से थे और उन्होंने मशीनों का काम ख़ुद सीखा था। परिवार और मित्रों के साथ से उन्होंने दुनिया के यात्रा करने का तरीक़ा बदल दिया। राठौड़ ब्रदर्स का विचार वहीं से आया।',
+      '1903ರಲ್ಲಿ ನಾರ್ತ್ ಕೆರೊಲಿನಾದ ಕಿಟಿ ಹಾಕ್‌ನಲ್ಲಿ ವಿಲ್ಬರ್ ಮತ್ತು ಆರ್ವಿಲ್ ರೈಟ್ ಎಂಜಿನ್ ಚಾಲಿತ ವಿಮಾನದ ಮೊದಲ ಯಶಸ್ವಿ ಹಾರಾಟ ನಡೆಸಿದರು.\n\nಈ ಸಹೋದರರು ಓಹಿಯೊದ ಡೇಟನ್ ನಗರದವರು, ಯಂತ್ರಗಳ ಕೆಲಸವನ್ನು ತಾವೇ ಕಲಿತವರು. ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರ ಬೆಂಬಲದಿಂದ ಜಗತ್ತು ಪ್ರಯಾಣಿಸುವ ರೀತಿಯನ್ನೇ ಬದಲಿಸಿದರು. ರಾಠೋಡ್ ಬ್ರದರ್ಸ್ ಎಂಬ ವಿಚಾರ ಬಂದದ್ದು ಅಲ್ಲಿಂದಲೇ.',
+    ],
+  },
+  {
+    slug: 'history-ethics',
+    name: ['The highest standards of ethics', 'नैतिकता के सबसे ऊँचे मानक', 'ನೀತಿಯ ಅತ್ಯುನ್ನತ ಮಾನದಂಡ'],
+    body: [
+      'At Rathod Brothers we hold ourselves, and everyone we work with, to the highest standards of ethics. This commitment to our clients, suppliers and other partners guides everything we do.\n\nOur extensive services take care of all your travel needs. We give the utmost importance to every small detail, so that you can enjoy your trip without any hassle.',
+      'राठौड़ ब्रदर्स में हम ख़ुद से और अपने साथ काम करने वाले हर व्यक्ति से नैतिकता के सबसे ऊँचे मानकों की अपेक्षा रखते हैं। ग्राहकों, आपूर्तिकर्ताओं और अन्य साझेदारों के प्रति यही वचन हमारे हर काम को दिशा देता है।\n\nहमारी सेवाएँ आपकी यात्रा की सभी ज़रूरतों का ध्यान रखती हैं। हम हर छोटी बात को पूरा महत्व देते हैं, ताकि आप बिना किसी परेशानी के यात्रा का आनंद लें।',
+      'ರಾಠೋಡ್ ಬ್ರದರ್ಸ್‌ನಲ್ಲಿ ನಾವು ನಮ್ಮಿಂದಲೂ ನಮ್ಮೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುವ ಎಲ್ಲರಿಂದಲೂ ನೀತಿಯ ಅತ್ಯುನ್ನತ ಮಾನದಂಡವನ್ನು ನಿರೀಕ್ಷಿಸುತ್ತೇವೆ. ಗ್ರಾಹಕರು, ಪೂರೈಕೆದಾರರು ಮತ್ತು ಇತರ ಪಾಲುದಾರರಿಗೆ ನೀಡಿದ ಈ ಬದ್ಧತೆಯೇ ನಮ್ಮ ಎಲ್ಲ ಕೆಲಸಕ್ಕೆ ದಾರಿ ತೋರುತ್ತದೆ.\n\nನಮ್ಮ ವಿಸ್ತಾರವಾದ ಸೇವೆಗಳು ನಿಮ್ಮ ಪ್ರಯಾಣದ ಎಲ್ಲ ಅಗತ್ಯಗಳನ್ನು ನೋಡಿಕೊಳ್ಳುತ್ತವೆ. ನೀವು ಯಾವುದೇ ತೊಂದರೆಯಿಲ್ಲದೆ ಪ್ರವಾಸ ಆನಂದಿಸಲು ಪ್ರತಿ ಸಣ್ಣ ವಿವರಕ್ಕೂ ಹೆಚ್ಚಿನ ಮಹತ್ವ ಕೊಡುತ್ತೇವೆ.',
+    ],
+  },
+  {
+    slug: 'history-nature', image: 'field',
+    name: ['Days with nature', 'प्रकृति के साथ कुछ दिन', 'ಪ್ರಕೃತಿಯೊಂದಿಗೆ ಕೆಲವು ದಿನ'],
+    body: [
+      'We care about the future health and wealth of people. So we plan getaways far from the concrete world and corporate life, where you can spend some days with nature.\n\nWe plan:\n\n- Destination weddings\n- Village trips\n- Religious attractions\n- Historical attractions\n- Scenic attractions\n- Industrial tourism\n- Agro tourism',
+      'हमें लोगों के आने वाले कल के स्वास्थ्य और समृद्धि की चिंता है। इसलिए हम कंक्रीट की दुनिया और कॉर्पोरेट जीवन से दूर ऐसी यात्राएँ बनाते हैं, जहाँ आप कुछ दिन प्रकृति के साथ बिता सकें।\n\nहम इनकी योजना बनाते हैं:\n\n- डेस्टिनेशन वेडिंग\n- गाँव की यात्राएँ\n- धार्मिक स्थल\n- ऐतिहासिक स्थल\n- प्राकृतिक स्थल\n- औद्योगिक पर्यटन\n- कृषि पर्यटन',
+      'ಜನರ ಮುಂದಿನ ಆರೋಗ್ಯ ಮತ್ತು ಸಮೃದ್ಧಿಯ ಬಗ್ಗೆ ನಮಗೆ ಕಾಳಜಿಯಿದೆ. ಆದ್ದರಿಂದ ಕಾಂಕ್ರೀಟ್ ಜಗತ್ತು ಮತ್ತು ಕಾರ್ಪೊರೇಟ್ ಜೀವನದಿಂದ ದೂರ, ಪ್ರಕೃತಿಯೊಂದಿಗೆ ಕೆಲವು ದಿನ ಕಳೆಯುವ ಪ್ರವಾಸಗಳನ್ನು ಯೋಜಿಸುತ್ತೇವೆ.\n\nನಾವು ಯೋಜಿಸುವುದು:\n\n- ಡೆಸ್ಟಿನೇಶನ್ ಮದುವೆಗಳು\n- ಹಳ್ಳಿ ಪ್ರವಾಸಗಳು\n- ಧಾರ್ಮಿಕ ತಾಣಗಳು\n- ಐತಿಹಾಸಿಕ ತಾಣಗಳು\n- ಪ್ರಾಕೃತಿಕ ತಾಣಗಳು\n- ಕೈಗಾರಿಕಾ ಪ್ರವಾಸೋದ್ಯಮ\n- ಕೃಷಿ ಪ್ರವಾಸೋದ್ಯಮ',
+    ],
+  },
+  {
+    slug: 'history-office',
+    name: ['Registered office', 'पंजीकृत कार्यालय', 'ನೋಂದಾಯಿತ ಕಚೇರಿ'],
+    body: [
+      'We are an innovative travel management company registered under the Shop Act. Our registered office is at B-6, Godavari Terrace, Shravasti Nagar, Ghorpadi Gaon, Pune 411001, India.',
+      'हम शॉप एक्ट के तहत पंजीकृत एक इनोवेटिव ट्रैवल मैनेजमेंट कंपनी हैं। हमारा पंजीकृत कार्यालय बी-6, गोदावरी टेरेस, श्रावस्ती नगर, घोरपडी गाँव, पुणे 411001, भारत में है।',
+      'ನಾವು ಶಾಪ್ ಆಕ್ಟ್ ಅಡಿ ನೋಂದಾಯಿತ ಇನ್ನೋವೇಟಿವ್ ಟ್ರಾವೆಲ್ ಮ್ಯಾನೇಜ್‌ಮೆಂಟ್ ಸಂಸ್ಥೆ. ನಮ್ಮ ನೋಂದಾಯಿತ ಕಚೇರಿ: ಬಿ-6, ಗೋದಾವರಿ ಟೆರೇಸ್, ಶ್ರಾವಸ್ತಿ ನಗರ, ಘೋರ್ಪಡಿ ಗಾಂವ್, ಪುಣೆ 411001, ಭಾರತ.',
+    ],
+  },
   {
     slug: 'home-bali', image: 'balidawn',
     name: ['Slow days, | Bali evenings', 'सुकून के दिन, | बाली की शामें', 'ನೆಮ್ಮದಿಯ ದಿನಗಳು, | ಬಾಲಿಯ ಸಂಜೆಗಳು'],

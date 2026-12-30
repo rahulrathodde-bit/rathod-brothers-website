@@ -11,6 +11,7 @@ const segments: Record<string, [hi: string, kn: string]> = {
   travel: ['yatra-prabandhan', 'pravasa-nirvahane'],
   education: ['shiksha', 'shikshana'],
   enterprises: ['udyam', 'udyamagalu'],
+  history: ['itihas', 'itihasa'],
   leadership: ['netritva', 'nayakatva'],
   gallery: ['chitra-deergha', 'chitra-shale'],
   news: ['samachar', 'suddi'],
