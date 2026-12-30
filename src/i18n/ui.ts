@@ -1,5 +1,6 @@
 import { deskRows } from './desk.ts';
 import { home } from './home.ts';
+import { hero } from './hero.ts';
 import type { Locale } from './routes';
 
 /** Interface wording. Page content lives in src/content. Each row is [English, Hindi, Kannada]. */
@@ -141,7 +142,7 @@ const rows = {
   legal: ['Policies', 'नीतियाँ', 'ನೀತಿಗಳು'],
   credits: ['Image credits', 'चित्र श्रेय', 'ಚಿತ್ರ ಕೃಪೆ'],
   creditsText: ['Photographs on this website and the people who made them.', 'इस वेबसाइट के चित्र और उनके छायाकार।', 'ಈ ಜಾಲತಾಣದ ಚಿತ್ರಗಳು ಮತ್ತು ಅವುಗಳ ಛಾಯಾಗ್ರಾಹಕರು.'],
-  heroCredits: ['Opening picture on the home page, made from photographs by', 'होम पेज का मुख्य चित्र, इन छायाकारों के चित्रों से बना:', 'ಮುಖಪುಟದ ಆರಂಭಿಕ ಚಿತ್ರ, ಈ ಛಾಯಾಗ್ರಾಹಕರ ಚಿತ್ರಗಳಿಂದ ರಚಿತ:'],
+  heroCredits: ['Landmark picture at the top of some pages, made from photographs by', 'कुछ पन्नों के ऊपर का चित्र, इन छायाकारों के चित्रों से बना:', 'ಕೆಲವು ಪುಟಗಳ ಮೇಲಿನ ಚಿತ್ರ, ಈ ಛಾಯಾಗ್ರಾಹಕರ ಚಿತ್ರಗಳಿಂದ ರಚಿತ:'],
   cookieChoice: ['Cookie choices', 'कुकी विकल्प', 'ಕುಕೀ ಆಯ್ಕೆ'],
   cookieText: ['May we use Google Analytics cookies to see which pages are useful? The site works fully without them.', 'क्या हम यह जानने के लिए गूगल एनालिटिक्स कुकी का उपयोग कर सकते हैं कि कौन-से पृष्ठ उपयोगी हैं? वेबसाइट इनके बिना भी पूरी तरह काम करती है।', 'ಯಾವ ಪುಟಗಳು ಉಪಯುಕ್ತ ಎಂದು ತಿಳಿಯಲು ಗೂಗಲ್ ಅನಾಲಿಟಿಕ್ಸ್ ಕುಕೀ ಬಳಸಬಹುದೇ? ಅವಿಲ್ಲದೆಯೂ ಜಾಲತಾಣ ಪೂರ್ಣವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.'],
   allow: ['Allow', 'अनुमति दें', 'ಅನುಮತಿಸಿ'],
@@ -152,6 +153,7 @@ const rows = {
 
   ...deskRows,
   ...home,
+  ...hero,
   f_name: ['Full name', 'पूरा नाम', 'ಪೂರ್ಣ ಹೆಸರು'],
   f_student: ['Student name', 'विद्यार्थी का नाम', 'ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು'],
   f_parent: ['Parent name', 'अभिभावक का नाम', 'ಪೋಷಕರ ಹೆಸರು'],

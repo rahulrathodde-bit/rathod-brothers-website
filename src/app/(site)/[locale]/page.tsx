@@ -61,7 +61,7 @@ export default async function Home({ params }: P) {
 
   return (
     <>
-      <WorldHero locale={locale} tagline={page.name} title={explore.name} text={explore.body} plan={plan} ideas={shown('hero')} />
+      <WorldHero locale={locale} enquire={explore.body} plan={plan} ideas={shown('hero')} />
 
       <HomeScript>
         <TopDestinations locale={locale} cards={top} />

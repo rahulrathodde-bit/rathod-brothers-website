@@ -26,6 +26,7 @@ Then open http://localhost:3000
 | What | Where |
 | --- | --- |
 | Phone, WhatsApp, email, social links, Google codes | `src/content/settings.ts` |
+| Header and opening of the home page | `src/i18n/hero.ts`, pictures in `public/hero` |
 | Page headings, text sections, offices, leadership, gallery, news | `src/content/pages.ts` |
 | Destinations, cities, questions and answers | `src/content/destinations.ts`, `cities.ts` |
 | Holiday packages, prices, hotel ideas | `src/content/packages.ts` |

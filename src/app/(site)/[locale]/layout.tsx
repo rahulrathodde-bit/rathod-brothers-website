@@ -43,21 +43,20 @@ export default async function SiteLayout({ children, params }: { children: React
   const divisions = (await getBusinesses(locale)).map((b) => ({ label: b.block.name, path: b.path }));
   const nav: NavItem[] = [
     { label: t('home'), path: '/' },
-    { label: t('about'), path: '/about' },
-    { label: t('businesses'), path: '/businesses', children: divisions },
-    { label: t('travel'), path: '/travel', children: kids(services, '/travel') },
-    { label: t('education'), path: '/education', children: kids(courses, '/education') },
-    { label: t('enterprises'), path: '/enterprises', children: kids(ventures, '/enterprises') },
-    { label: t('leadership'), path: '/leadership' },
+    { label: t('about'), path: '/about', children: [{ label: t('leadership'), path: '/leadership' }, { label: t('news'), path: '/news' }] },
+    { label: t('hr_divisions'), path: '/businesses', children: [...divisions, ...kids(ventures.filter((v) => !['amul-distribution-retail', 'import-export'].includes(v.slug)), '/enterprises')] },
+    { label: t('hr_services'), path: '/travel', children: kids(services, '/travel') },
+    { label: t('hr_institute'), path: '/education', children: kids(courses, '/education') },
+    { label: t('hr_amul'), path: '/enterprises/amul-distribution-retail' },
+    { label: t('hr_trade'), path: '/enterprises/import-export' },
     { label: t('gallery'), path: '/gallery' },
-    { label: t('news'), path: '/news' },
     { label: t('contact'), path: '/contact', children: forms.filter((f) => f.slug.startsWith('enquiry-')).map((f) => ({ label: f.name, path: `/enquiry/${f.slug.slice(8)}` })) },
   ];
   const wa = waLink(settings.whatsapp, t('whatsappHello'));
   return (
     <html lang={locale === 'en' ? 'en-IN' : locale}>
       <body>
-        <Header locale={locale} nav={nav} whatsapp={wa} phone={settings.phone} />
+        <Header locale={locale} nav={nav} whatsapp={wa} phone={settings.phone} email={settings.email} social={{ facebook: settings.facebook, instagram: settings.instagram, linkedin: settings.linkedin, youtube: settings.youtube }} />
         <main id="main">{children}</main>
         <Footer locale={locale} offices={offices} legal={legal} settings={settings} tagline={home?.name ?? ''} divisions={divisions} services={kids(services, '/travel')} places={footerPlaces} />
         <a href={wa} aria-label={t('whatsappEnquiry')} className="no-print fixed bottom-4 right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#1b7f4b] text-white shadow-lg transition-colors hover:bg-[#146239]"><WhatsAppIcon className="h-8 w-8" /></a>

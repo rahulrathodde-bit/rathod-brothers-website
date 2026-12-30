@@ -184,9 +184,13 @@ async function interface_() {
   watch(p, 'interface');
   await p.goto(BASE, { waitUntil: 'networkidle' });
   const nav = p.locator('header nav');
-  check(await nav.locator(':scope > ul > li').count() === 10, 'ten menu items');
-  await nav.getByRole('link', { name: 'Travel', exact: false }).first().hover();
-  check(await until(async () => await nav.locator('ul ul a').count() >= 13), 'the travel menu opens on hover');
+  check(await nav.locator(':scope > ul > li').count() === 9, 'nine menu items');
+  check(await p.locator('main').getByRole('heading', { level: 1 }).count() === 1, 'one headline on the home page');
+  check(await p.locator('[data-hero-services] a').count() === 7 && await p.locator('[data-hero-divisions] a').count() === 4 && await p.locator('[data-hero-facts] li').count() === 4, 'seven services, four divisions and four facts in the opening');
+  check(await p.locator('ul:visible > li > a[href*="holidays/"], ul:visible > li > a[href*="to=Petra"]').count() >= 7, 'the wonders are links');
+  check(await p.locator('header a[aria-label=LinkedIn]').getAttribute('href') === 'https://in.linkedin.com/in/kumar-rathod-47034930b' && await p.locator('header a[aria-label=Facebook]').getAttribute('href') === 'https://www.facebook.com/share/1DxTBaXpMg/' && await p.locator('header a[aria-label=Instagram]').getAttribute('href') === 'https://www.instagram.com/kumar995327' && await p.locator('header a[aria-label=YouTube]').count() === 0, 'only given social pages have an icon');
+  await nav.getByRole('link', { name: 'Services', exact: true }).first().hover();
+  check(await until(async () => await nav.locator('ul ul a').count() >= 13), 'the services menu opens on hover');
   await p.mouse.move(5, 800);
   const toggle = nav.locator('button[aria-expanded]').first();
   await toggle.focus();
@@ -195,11 +199,11 @@ async function interface_() {
   await p.keyboard.press('Escape');
   check(await toggle.getAttribute('aria-expanded') === 'false', 'Escape closes the menu');
   await p.goto(`${BASE}/travel/car-rentals`);
-  await p.locator('header [data-languages] summary').first().click();
-  await p.locator('header').getByRole('link', { name: 'हिन्दी' }).first().click();
+  await p.locator('header [data-languages]:visible summary').first().click();
+  await p.locator('header [data-languages][open]').getByRole('link', { name: 'हिन्दी' }).click();
   await p.waitForURL('**/hi/yatra-prabandhan/car-rentals');
-  await p.locator('header [data-languages] summary').first().click();
-  await p.locator('header').getByRole('link', { name: 'ಕನ್ನಡ' }).first().click();
+  await p.locator('header [data-languages]:visible summary').first().click();
+  await p.locator('header [data-languages][open]').getByRole('link', { name: 'ಕನ್ನಡ' }).click();
   await p.waitForURL('**/kn/pravasa-nirvahane/car-rentals');
   passed += 2;
   for (const l of locales) {
@@ -235,7 +239,7 @@ async function interface_() {
   watch(q, 'phone');
   await q.goto(BASE, { waitUntil: 'networkidle' });
   await q.getByRole('button', { name: 'Menu' }).tap();
-  await q.locator('dialog[open] ul summary').nth(1).tap();
+  await q.locator('dialog[open] ul summary').nth(2).tap();
   await q.locator('dialog[open] ul details[open] a').nth(1).tap();
   await q.waitForURL('**/travel/*');
   check(await until(async () => await q.locator('dialog[open]').count() === 0), 'the phone menu opens, navigates and closes');
@@ -428,7 +432,7 @@ async function homeHero() {
   check(await p.locator('footer a[href="/enterprises/amul-distribution-retail"]').count() > 0, 'the fourth division in the footer');
   await p.goto(BASE + '/enquiry/travel');
 
-  const languages = p.locator('header [data-languages]').first();
+  const languages = p.locator('header [data-languages]:visible').first();
   await languages.locator('summary').click();
   check(await languages.locator('a').count() === locales.length && await languages.locator('a').first().isVisible(), 'the language list opens');
   await p.keyboard.press('Escape');

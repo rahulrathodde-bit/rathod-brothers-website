@@ -1,4 +1,4 @@
-/** Texts of the home page below its opening, in English, Hindi and Kannada. */
+/** Texts of the home page below its opening (the opening is in hero.ts), in English, Hindi and Kannada. */
 export const home = {
   hm_topOver: ['Handpicked places', 'चुनी हुई जगहें', 'ಆಯ್ದ ತಾಣಗಳು'],
   hm_top: ['Explore top destinations', 'पसंदीदा जगहें देखें', 'ಅಚ್ಚುಮೆಚ್ಚಿನ ತಾಣಗಳನ್ನು ನೋಡಿ'],
