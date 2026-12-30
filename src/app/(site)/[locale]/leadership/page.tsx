@@ -45,6 +45,7 @@ export default async function Leadership({ params }: P) {
         <section key={g.title} className={`band ${g.look}`}>
           <div className="wrap">
             <h2>{t(g.title)}</h2>
+            {g.title === 'ourFaculty' && <p className="mt-3 text-xl font-semibold text-gold-dark">{t('ourFacultyText')}</p>}
             <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
               {g.list.map((l) => (
                 <li key={l.id}>
