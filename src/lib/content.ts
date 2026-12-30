@@ -1,72 +1,67 @@
-import { cache } from 'react';
-import { q } from './db';
+import { content } from '@/content';
+import { images } from '@/content/images';
+import sizes from '@/content/photo-sizes.json';
+import { settings } from '@/content/settings';
+import type { SeedEntry } from '@/content/types';
 import type { Locale } from '@/i18n/routes';
 
+/** `id` is the file name in public/media. */
 export type Img = { id: string; width: number; height: number; alt: string; credit: string; sourceUrl: string; placeholder: boolean };
-type Values = Record<string, string | string[]>;
-type Row = {
-  id: string; type: string; slug: string; position: number; image_id: string | null; updated_at: Date;
-  data: Partial<Record<Locale, Values>> & { shared?: Record<string, string> };
-  width: number; height: number; alt: Partial<Record<Locale, string>>; credit: string; source_url: string; placeholder: boolean;
-};
 
 /** An entry in one language. Empty translations fall back to English. */
 export type Entry = {
-  id: string; type: string; slug: string; updatedAt: Date; image: Img | null;
+  id: string; type: string; slug: string; image: Img | null;
   shared: Record<string, string>;
   name: string; summary: string; body: string;
   text: (key: string) => string;
   list: (key: string) => string[];
 };
 
-const load = cache(() =>
-  q<Row>(`select e.id, e.type, e.slug, e.position, e.image_id, e.data, e.updated_at,
-                 m.width, m.height, m.alt, m.credit, m.source_url, m.placeholder
-          from entries e left join media m on m.id = e.image_id
-          where e.status = 'published' order by e.type, e.position, e.created_at`),
-);
+const at = { en: 0, hi: 1, kn: 2 } as const;
+const photos = new Map(images.map((i) => [i.file, i]));
 
-function localise(r: Row, locale: Locale): Entry {
-  const pick = (key: string) => {
-    const v = r.data[locale]?.[key];
-    return v && v.length ? v : r.data.en?.[key];
-  };
+function photo(file: string, locale: Locale): Img {
+  const p = photos.get(file);
+  const size = (sizes as unknown as Record<string, [number, number]>)[file];
+  if (!p || !size) throw new Error(`Photo ${file} is missing from src/content/images.ts or public/media. Run npm run photos.`);
+  return { id: `${file}.webp`, width: size[0], height: size[1], alt: p.alt[at[locale]] || p.alt[0], credit: p.by, sourceUrl: p.page, placeholder: Boolean(p.page) };
+}
+
+function localise(type: string, e: SeedEntry, locale: Locale): Entry {
   const text = (key: string) => {
-    const v = pick(key);
-    return typeof v === 'string' ? v : '';
+    const v = e[key];
+    return Array.isArray(v) && typeof v[0] === 'string' ? (v[at[locale]] as string) || v[0] : '';
   };
   return {
-    id: r.id, type: r.type, slug: r.slug, updatedAt: r.updated_at, shared: r.data.shared ?? {},
-    image: r.image_id
-      ? { id: r.image_id, width: r.width, height: r.height, alt: r.alt[locale] || r.alt.en || '', credit: r.credit, sourceUrl: r.source_url, placeholder: r.placeholder }
-      : null,
+    id: `${type}-${e.slug}`, type, slug: e.slug, shared: e.shared ?? {}, image: e.image ? photo(e.image, locale) : null,
     name: text('name'), summary: text('summary'), body: text('body'),
     text,
     list: (key) => {
-      const v = pick(key);
-      return Array.isArray(v) ? v.filter(Boolean) : [];
+      const v = e[key];
+      return Array.isArray(v) && Array.isArray(v[0]) ? (v as string[][]).map((t) => t[at[locale]] || t[0]).filter(Boolean) : [];
     },
   };
 }
 
+const made = new Map<string, Entry[]>();
 export async function getEntries(type: string, locale: Locale) {
-  return (await load()).filter((r) => r.type === type).map((r) => localise(r, locale));
+  const key = `${type} ${locale}`;
+  if (!made.has(key)) made.set(key, (content[type] ?? []).filter((e) => !e.draft).map((e) => localise(type, e, locale)));
+  return [...made.get(key)!];
 }
 export async function getEntry(type: string, slug: string, locale: Locale) {
-  const r = (await load()).find((x) => x.type === type && x.slug === slug);
-  return r ? localise(r, locale) : null;
+  return (await getEntries(type, locale)).find((e) => e.slug === slug) ?? null;
 }
 export async function getAllEntries(locale: Locale) {
-  return (await load()).map((r) => localise(r, locale));
+  return (await Promise.all(Object.keys(content).sort().map((type) => getEntries(type, locale)))).flat();
 }
 export async function getNews(locale: Locale) {
   return (await getEntries('news', locale)).sort((a, b) => (b.shared.date ?? '').localeCompare(a.shared.date ?? ''));
 }
+/** For generateStaticParams: every page of a type is built in advance. */
+export const slugs = (type: string) => (content[type] ?? []).filter((e) => !e.draft).map((e) => ({ slug: e.slug }));
 
-export const getSettings = cache(async (): Promise<Record<string, string>> => {
-  const rows = await q<{ key: string; value: string }>('select key, value from settings');
-  return Object.fromEntries(rows.map((r) => [r.key, r.value]));
-});
+export const getSettings = async (): Promise<Record<string, string>> => settings;
 
 // On Vercel the address comes from the project itself until SITE_URL is set.
 const vercelUrl = () => (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');

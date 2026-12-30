@@ -17,7 +17,7 @@ export const words = (v = '') => v.split(/[\s,]+/).filter(Boolean);
 export const amount = (v = '') => Number(v.replace(/[^\d]/g, '')) || 0;
 export const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 export const lengthOf = (nights: number) => (nights <= 3 ? 'short' : nights <= 5 ? 'mid' : 'long');
-/** Words the owner types in the dashboard are looked up here, so a typing mistake never breaks the page. */
+/** Words used in the content files are looked up here, so a typing mistake never breaks the page. */
 export const label = (locale: Locale, prefix: string, value = '') => (isUiKey(prefix + value) ? ui(locale)((prefix + value) as UiKey) : value);
 export const askPath = (locale: Locale, query: Record<string, string>) => localPath(locale, `/enquiry/travel?${new URLSearchParams(query)}`);
 export const placePath = (locale: Locale, slug: string) => localPath(locale, `/businesses/holidays/${slug}`);
@@ -50,7 +50,7 @@ export function Opening({ image, over, title, lead, points, children, as: Headin
   );
 }
 
-/** Shows only while the owner has a running offer in the dashboard. */
+/** Shows only while the owner has a running offer in src/content/index.ts. */
 export function OfferBanner({ locale, offer, place }: { locale: Locale; offer: Entry | null; place?: string }) {
   if (!offer) return null;
   const t = ui(locale);

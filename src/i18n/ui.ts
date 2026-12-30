@@ -2,7 +2,7 @@ import { deskRows } from './desk.ts';
 import { home } from './home.ts';
 import type { Locale } from './routes';
 
-/** Interface wording. Page content lives in the CMS. Each row is [English, Hindi, Kannada]. */
+/** Interface wording. Page content lives in src/content. Each row is [English, Hindi, Kannada]. */
 const rows = {
   brand: ['Rathod Brothers', 'राठौड़ ब्रदर्स', 'ರಾಠೋಡ್ ಬ್ರದರ್ಸ್'],
   home: ['Home', 'होम', 'ಮುಖಪುಟ'],
@@ -200,12 +200,12 @@ const rows = {
   consent: ['I agree that Rathod Brothers may use these details to answer my enquiry by phone, email or WhatsApp, as explained in the', 'मैं सहमत हूँ कि राठौड़ ब्रदर्स इन विवरणों का उपयोग फ़ोन, ईमेल या व्हाट्सऐप पर मेरी पूछताछ का उत्तर देने के लिए कर सकता है। देखें:', 'ನನ್ನ ವಿಚಾರಣೆಗೆ ಫೋನ್, ಇಮೇಲ್ ಅಥವಾ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮೂಲಕ ಉತ್ತರಿಸಲು ರಾಠೋಡ್ ಬ್ರದರ್ಸ್ ಈ ವಿವರಗಳನ್ನು ಬಳಸಬಹುದು ಎಂದು ಒಪ್ಪುತ್ತೇನೆ. ನೋಡಿ:'],
   privacyPolicy: ['privacy policy', 'गोपनीयता नीति', 'ಗೌಪ್ಯತಾ ನೀತಿ'],
   noDocs: ['Please do not enter card details or passport, Aadhaar or other identity numbers.', 'कृपया कार्ड विवरण या पासपोर्ट, आधार जैसे पहचान नंबर न लिखें।', 'ದಯವಿಟ್ಟು ಕಾರ್ಡ್ ವಿವರ, ಪಾಸ್‌ಪೋರ್ಟ್, ಆಧಾರ್ ಅಥವಾ ಇತರ ಗುರುತಿನ ಸಂಖ್ಯೆ ನಮೂದಿಸಬೇಡಿ.'],
-  send: ['Send enquiry', 'पूछताछ भेजें', 'ವಿಚಾರಣೆ ಕಳುಹಿಸಿ'],
-  sending: ['Sending', 'भेजा जा रहा है', 'ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ'],
-  sentTitle: ['Your enquiry has been received', 'आपकी पूछताछ मिल गई है', 'ನಿಮ್ಮ ವಿಚಾರಣೆ ತಲುಪಿದೆ'],
-  sentText: ['Our team will contact you. Please keep this reference number:', 'हमारी टीम आपसे संपर्क करेगी। कृपया यह संदर्भ संख्या रखें:', 'ನಮ್ಮ ತಂಡ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ. ಈ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ ಇಟ್ಟುಕೊಳ್ಳಿ:'],
-  continueWhatsapp: ['Continue on WhatsApp', 'व्हाट्सऐप पर जारी रखें', 'ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ ಮುಂದುವರಿಸಿ'],
-  another: ['Send another enquiry', 'एक और पूछताछ भेजें', 'ಇನ್ನೊಂದು ವಿಚಾರಣೆ ಕಳುಹಿಸಿ'],
+  send: ['Send on WhatsApp', 'व्हाट्सऐप पर भेजें', 'ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ'],
+  sentTitle: ['Your message is ready in WhatsApp', 'आपका संदेश व्हाट्सऐप में तैयार है', 'ನಿಮ್ಮ ಸಂದೇಶ ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ ಸಿದ್ಧವಾಗಿದೆ'],
+  sentText: ['Please press send in WhatsApp so that it reaches us. If WhatsApp did not open, use one of these.', 'संदेश हम तक पहुँचे, इसके लिए व्हाट्सऐप में भेजें का बटन दबाएँ। व्हाट्सऐप न खुला हो तो इनमें से कोई एक चुनें।', 'ಸಂದೇಶ ನಮಗೆ ತಲುಪಲು ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸುವ ಬಟನ್ ಒತ್ತಿ. ವಾಟ್ಸ್‌ಆ್ಯಪ್ ತೆರೆಯದಿದ್ದರೆ ಇವುಗಳಲ್ಲಿ ಒಂದನ್ನು ಬಳಸಿ.'],
+  continueWhatsapp: ['Open WhatsApp', 'व्हाट्सऐप खोलें', 'ವಾಟ್ಸ್‌ಆ್ಯಪ್ ತೆರೆಯಿರಿ'],
+  sendEmail: ['Send by email', 'ईमेल से भेजें', 'ಇಮೇಲ್ ಮೂಲಕ ಕಳುಹಿಸಿ'],
+  another: ['Write another enquiry', 'एक और पूछताछ लिखें', 'ಇನ್ನೊಂದು ವಿಚಾರಣೆ ಬರೆಯಿರಿ'],
   e_required: ['Please fill this in.', 'कृपया यह भरें।', 'ದಯವಿಟ್ಟು ಇದನ್ನು ತುಂಬಿ.'],
   e_phone: ['Enter a valid mobile number, for example 98765 43210 or +971 50 123 4567.', 'सही मोबाइल नंबर लिखें, जैसे 98765 43210 या +971 50 123 4567।', 'ಸರಿಯಾದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ, ಉದಾ: 98765 43210 ಅಥವಾ +971 50 123 4567.'],
   e_email: ['Enter a valid email address.', 'सही ईमेल पता लिखें।', 'ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ.'],
@@ -216,8 +216,6 @@ const rows = {
   e_long: ['This is too long. Please shorten it.', 'यह बहुत लंबा है। कृपया छोटा करें।', 'ಇದು ತುಂಬಾ ಉದ್ದವಾಗಿದೆ. ದಯವಿಟ್ಟು ಚಿಕ್ಕದಾಗಿಸಿ.'],
   e_consent: ['Please tick the box so that we may reply to you.', 'उत्तर देने के लिए आपकी सहमति चाहिए। कृपया बॉक्स चुनें।', 'ನಿಮಗೆ ಉತ್ತರಿಸಲು ಒಪ್ಪಿಗೆ ಬೇಕು. ದಯವಿಟ್ಟು ಗುರುತು ಹಾಕಿ.'],
   e_summary: ['Please check the marked fields.', 'कृपया चिह्नित जानकारी जाँचें।', 'ದಯವಿಟ್ಟು ಗುರುತಿಸಿದ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.'],
-  e_limit: ['Several enquiries have already come from this connection. Please try again in an hour, or message us on WhatsApp.', 'इस कनेक्शन से कई पूछताछ आ चुकी हैं। एक घंटे बाद कोशिश करें या व्हाट्सऐप पर लिखें।', 'ಈ ಸಂಪರ್ಕದಿಂದ ಹಲವು ವಿಚಾರಣೆ ಬಂದಿವೆ. ಒಂದು ಗಂಟೆ ನಂತರ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ.'],
-  e_failed: ['Your enquiry was not saved. Please try again, or message us on WhatsApp.', 'आपकी पूछताछ सहेजी नहीं गई। फिर कोशिश करें या व्हाट्सऐप पर लिखें।', 'ನಿಮ್ಮ ವಿಚಾರಣೆ ಉಳಿಯಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ.'],
 } satisfies Record<string, [string, string, string]>;
 
 export type UiKey = keyof typeof rows;

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { contentTypes } from '@/cms/schema';
 import { PageHead } from '@/components/ui';
 import { localPath, type Locale } from '@/i18n/routes';
 import { ui, type UiKey } from '@/i18n/ui';
 import { getAllEntries, type Entry } from '@/lib/content';
+import { pathOf } from '@/lib/paths';
 import { pageMeta } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -15,12 +15,11 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return { ...pageMeta(locale, '/search', { title: `${ui(locale)('searchTitle')} | ${ui(locale)('brand')}` }), robots: { index: false } };
 }
 function target(e: Entry): string | null {
-  if (e.type === 'page') return e.slug === 'home' ? '/' : e.slug.startsWith('enquiry-') ? `/enquiry/${e.slug.slice(8)}` : `/${e.slug}`;
   if (e.type === 'product') return `/enterprises/${e.shared.group}`;
   if (e.type === 'facility') return '/education';
   if (e.type === 'leader') return '/leadership';
   if (e.type === 'office') return '/contact';
-  return contentTypes[e.type]?.path?.(e.slug, e.shared) ?? null;
+  return pathOf(e.type, e.slug, e.shared);
 }
 const section: Record<string, UiKey> = { service: 'travel', course: 'education', facility: 'education', venture: 'enterprises', product: 'products', leader: 'leadership', news: 'news', legal: 'legal', destination: 'holidayPackages', office: 'ourOffices' };
 

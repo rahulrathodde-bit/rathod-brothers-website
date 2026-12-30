@@ -1,7 +1,0 @@
-{$DOMAIN} {
-	encode zstd gzip
-	reverse_proxy web:3000
-}
-{$BARE_DOMAIN} {
-	redir https://{$DOMAIN}{uri} permanent
-}

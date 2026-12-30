@@ -6,12 +6,12 @@ import { PageHead, Points, RichText } from '@/components/ui';
 import { localPath, type Locale } from '@/i18n/routes';
 import { ui } from '@/i18n/ui';
 import { formChoices } from '@/lib/choices';
-import { getEntries, getEntry } from '@/lib/content';
+import { getEntries, getEntry, slugs } from '@/lib/content';
 import type { FormName } from '@/lib/forms';
 import { entryMeta } from '@/lib/seo';
 
 type P = { params: Promise<{ locale: Locale; slug: string }> };
-export const generateStaticParams = () => [];
+export const generateStaticParams = () => slugs('venture');
 export async function generateMetadata({ params }: P) {
   const { locale, slug } = await params;
   const e = await getEntry('venture', slug, locale);

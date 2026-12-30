@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { localPath, locales, parsePath } from '../src/i18n/routes.ts';
 import { forms, formNames, validate } from '../src/lib/forms.ts';
-import { hashPassword, verifyPassword } from '../src/lib/password.ts';
 import { youtubeId } from '../src/lib/youtube.ts';
 
 const today = '2027-01-10';
@@ -34,11 +33,6 @@ test('course choices come from the list given', () => {
   const base = { name: 'A', phone: '9876543210', qualification: '12th', city: 'Vijayapura' };
   assert.deepEqual(validate('admission', { ...base, course: 'Diploma X' }, { course: ['Diploma X'] }, today).errors, {});
   assert.deepEqual(validate('admission', { ...base, course: 'Other' }, { course: ['Diploma X'] }, today).errors, { course: 'e_required' });
-});
-test('passwords verify only when they match', () => {
-  const h = hashPassword('a long password');
-  assert.ok(verifyPassword('a long password', h));
-  assert.ok(!verifyPassword('a long passwore', h));
 });
 test('YouTube links', () => {
   for (const u of ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://youtu.be/dQw4w9WgXcQ?si=x', 'https://m.youtube.com/watch?a=b&v=dQw4w9WgXcQ', 'https://youtube.com/shorts/dQw4w9WgXcQ']) assert.equal(youtubeId(u), 'dQw4w9WgXcQ');

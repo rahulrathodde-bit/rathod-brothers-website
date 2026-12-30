@@ -5,11 +5,11 @@ import type { Locale } from '@/i18n/routes';
 import { ui } from '@/i18n/ui';
 import { formChoices } from '@/lib/choices';
 import { digits, getEntry, getSettings } from '@/lib/content';
-import { isFormName } from '@/lib/forms';
+import { formNames, isFormName } from '@/lib/forms';
 import { entryMeta } from '@/lib/seo';
 
 type P = { params: Promise<{ locale: Locale; form: string }> };
-export const generateStaticParams = () => [];
+export const generateStaticParams = () => formNames.map((form) => ({ form }));
 export async function generateMetadata({ params }: P) {
   const { locale, form } = await params;
   const e = await getEntry('page', `enquiry-${form}`, locale);

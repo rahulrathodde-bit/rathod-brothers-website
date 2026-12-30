@@ -35,6 +35,7 @@ export function localPath(locale: Locale, path: string): string {
 /** The reverse: a browser path back to its language and internal path. */
 export function parsePath(pathname: string): { locale: Locale; path: string } {
   const [, first = '', ...rest] = pathname.split('/');
+  if (first === 'en') return { locale: 'en', path: '/' + rest.join('/') }; // Seen while pages are built in advance
   if (first !== 'hi' && first !== 'kn') return { locale: 'en', path: pathname || '/' };
   if (!rest[0]) return { locale: first, path: '/' };
   const hit = Object.keys(segments).find((k) => segments[k][index[first]] === rest[0]);

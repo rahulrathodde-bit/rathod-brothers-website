@@ -1,19 +1,14 @@
-// Checks a running copy of the site in a real browser, against a TEST database.
-// Start the site with SMTP_HOST=127.0.0.1 SMTP_PORT=2525 and an admin user, then:
-//   ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run test:site [-- crawl layout forms admin ui]
+// Checks a running copy of the site in a real browser. Start it with: SITE_URL=http://localhost:3000 npm run build && npm start
+// Then: npm run test:site [-- crawl layout forms ui]
 import { readFileSync } from 'node:fs';
-import { createServer } from 'node:net';
 import { createRequire } from 'node:module';
-import pg from 'pg';
 import { chromium, type BrowserContext, type Page } from 'playwright-core';
+import { content } from '../src/content/index.ts';
 import { localPath, locales, parsePath } from '../src/i18n/routes.ts';
 
-try { process.loadEnvFile('.env'); } catch { /* settings may already be in the environment */ }
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
-if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASE) || !/@(localhost|127\.0\.0\.1)/.test(process.env.DATABASE_URL ?? '')) throw new Error('These tests write to the database, so they only run against localhost.');
 const only = process.argv.slice(2);
 const run = (name: string) => !only.length || only.includes(name);
-const db = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 let passed = 0;
 const failures: string[] = [];
@@ -23,26 +18,6 @@ async function pool<T>(items: T[], n: number, f: (t: T) => Promise<void>) {
   const left = [...items];
   await Promise.all(Array.from({ length: n }, async () => { for (let x = left.shift(); x !== undefined; x = left.shift()) await f(x); }));
 }
-
-// A small mail server that accepts everything and remembers it.
-const mails: string[] = [];
-const smtp = createServer((s) => {
-  let body = '', reading = false;
-  s.on('error', () => {});
-  s.write('220 test\r\n');
-  s.on('data', (d) => {
-    const text = d.toString();
-    if (reading) {
-      body += text;
-      if (body.endsWith('\r\n.\r\n')) { mails.push(body); body = ''; reading = false; s.write('250 ok\r\n'); }
-      return;
-    }
-    for (const line of text.split('\r\n').filter(Boolean)) {
-      if (/^DATA/i.test(line)) { reading = true; s.write('354 go\r\n'); } else if (/^QUIT/i.test(line)) s.end('221 bye\r\n'); else s.write('250 ok\r\n');
-    }
-  });
-});
-if (run('forms') || run('admin')) await new Promise<void>((r) => smtp.listen(2525, '127.0.0.1', r));
 
 const executablePath = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
@@ -94,9 +69,9 @@ async function crawl() {
   for (const [src, page, h] of hashes) check(ids.get(page)?.has(h), `${src}: link to ${page}#${h}`);
   for (const p of ['/nope', '/hi/nope', '/travel/nope', '/kn/shikshana/nope', '/legal/nope', '/businesses/holidays/nope', '/businesses/holidays/honeymoons', '/enquiry/nope', '/media/nope']) check((await fetch(BASE + p)).status === 404, `${p} is a 404`);
   for (const [a, b] of [['/en/about', '/about'], ['/hi/contact', '/hi/sampark']]) { const r = await fetch(BASE + a, { redirect: 'manual' }); check(r.status === 308 && r.headers.get('location')?.endsWith(b), `${a} redirects`); }
-  const drafts = (await db.query("select slug, data->'en'->>'name' as name from entries where type = 'course' and status = 'draft'")).rows;
   const edu = await (await fetch(`${BASE}/education`)).text();
-  for (const d of drafts) check((await fetch(`${BASE}/education/${d.slug}`)).status === 404 && !edu.includes(d.slug), `draft ${d.slug} is hidden`);
+  for (const d of content.course.filter((c) => c.draft)) check((await fetch(`${BASE}/education/${d.slug}`)).status === 404 && !edu.includes(d.slug), `draft ${d.slug} is hidden`);
+  for (const gone of ['/admin', '/admin/login']) check((await fetch(BASE + gone)).status === 404, `${gone} does not exist`);
   console.log(`crawl: ${seen.size} addresses, ${hashes.length} in-page links`);
 }
 
@@ -143,13 +118,14 @@ async function fill(p: Page, form: string, over: Record<string, string> = {}) {
   }
   await p.locator(`#${form}-consent`).check();
 }
-const refOf = async (p: Page) => { await p.locator('[role=status] strong').waitFor({ timeout: 8000 }); return (await p.locator('[role=status] strong').innerText()).trim(); };
 
 async function formTests() {
   const jobs = Object.keys(inputs).flatMap((f) => locales.map((l) => [f, l] as const));
   await pool(jobs, 4, async ([form, l]) => {
     const where = `${form} form in ${l}`;
     const ctx = await context(l === 'hi' ? 390 : 1280);
+    const opened: string[] = [];
+    await ctx.route('https://wa.me/**', (r) => { opened.push(r.request().url()); return r.fulfill({ contentType: 'text/html', body: 'WhatsApp' }); });
     const p = await ctx.newPage();
     watch(p, where);
     try {
@@ -165,55 +141,30 @@ async function formTests() {
       check(await p.locator(`#${form}-phone[aria-invalid=true]`).count() === 1, `${where}: only the phone is flagged`);
       check(await p.locator(`#${form}-name`).inputValue() === inputs[form].name, `${where}: typed values stay after a mistake`);
       await p.locator(`#${form}-phone`).fill(inputs[form].phone);
-      await p.waitForTimeout(2600); // Faster than this is treated as a robot
-      await send.click();
-      const ref = await refOf(p);
-      const wa = decodeURIComponent((await p.locator('[role=status] a.btn-gold').getAttribute('href')) ?? '');
-      check(wa.startsWith('https://wa.me/919867339454?text=') && wa.includes(ref) && wa.includes(inputs[form].name), `${where}: WhatsApp follow-up`);
-      const { rows: [e] } = await db.query('select * from enquiries where ref = $1', [ref]);
-      check(e?.form === form && e.locale === l && e.status === 'new' && e.data.name === inputs[form].name, `${where}: saved in the database`);
-      check(await until(() => mails.some((m) => m.includes(`enquiry ${ref} from`) && /To: Kumar@rathodbrothers\.com/i.test(m))), `${where}: notification email`);
-      check(await until(async () => (await db.query('select notify_status from enquiries where ref = $1', [ref])).rows[0].notify_status === 'sent'), `${where}: email marked sent`);
+      const [tab] = await Promise.all([ctx.waitForEvent('page'), send.click()]);
+      await p.locator('[role=status] h3').waitFor();
+      const link = (await p.locator('[role=status] a.btn-gold').getAttribute('href')) ?? '', text = decodeURIComponent(link.split('?text=')[1] ?? '');
+      check(link.startsWith('https://wa.me/919867339454?text=') && opened.includes(link), `${where}: WhatsApp opens at our number`);
+      for (const [k, v] of Object.entries(inputs[form])) if (!v.startsWith('#') && !/^[a-z]+$/.test(v)) check(text.includes(v), `${where}: ${k} is in the message`);
+      check(text.split('\n').length === Object.keys(inputs[form]).length + 2 && !/undefined|o_/.test(text), `${where}: the message has one line for each answer`);
+      const mail = (await p.locator('[role=status] a[href^=mailto]').getAttribute('href')) ?? '';
+      check(mail.startsWith('mailto:Kumar@rathodbrothers.com?subject=') && decodeURIComponent(mail).includes(inputs[form].name), `${where}: the same message can go by email`);
+      await tab.close();
       await p.locator('[role=status] button').click();
       check(await p.locator(`#${form}-name`).inputValue() === '', `${where}: another enquiry starts empty`);
     } catch (err) { check(false, `${where}: ${String(err).slice(0, 300)}`); }
     await ctx.close();
   });
 
-  const post = async (over: Record<string, string>, header: string) => {
-    const ctx = await context(1280, { extraHTTPHeaders: { 'x-forwarded-for': header } });
+  { // A browser that blocks new tabs
+    const ctx = await context();
+    await ctx.route('https://wa.me/**', (r) => r.fulfill({ contentType: 'text/html', body: 'WhatsApp' }));
     const p = await ctx.newPage();
+    await p.addInitScript(() => { window.open = () => null; });
     await p.goto(`${BASE}/enquiry/general`, { waitUntil: 'networkidle' });
-    return { ctx, p, over };
-  };
-  { // Hidden field filled by a robot
-    const { ctx, p } = await post({}, '10.1.1.1');
-    await fill(p, 'general');
-    await p.locator('input[name=website]').evaluate((e: HTMLInputElement) => { e.value = 'http://spam.example'; });
-    await p.waitForTimeout(2600);
-    await p.locator('main form button[type=submit]').click();
-    const ref = await refOf(p);
-    const { rows: [e] } = await db.query('select status, notify_status from enquiries where ref = $1', [ref]);
-    check(e.status === 'spam' && e.notify_status === 'skipped', 'robot submission is filed as spam without an email');
-    await ctx.close();
-  }
-  { // Seven quick submissions from one visitor
-    const { ctx, p } = await post({}, '10.1.1.2');
-    for (let i = 0; i < 6; i++) { await fill(p, 'general'); await p.locator('main form button[type=submit]').click(); await refOf(p); await p.locator('[role=status] button').click(); }
     await fill(p, 'general');
     await p.locator('main form button[type=submit]').click();
-    await p.locator('main form [role=alert]').waitFor();
-    check(await p.locator('[role=status] strong').count() === 0, 'the seventh enquiry in an hour is refused');
-    check(await p.locator('#general-message').inputValue() !== '', 'refused enquiry keeps its text');
-    await ctx.close();
-  }
-  { // No JavaScript
-    const ctx = await context(1280, { javaScriptEnabled: false });
-    const p = await ctx.newPage();
-    await p.goto(`${BASE}/enquiry/general`);
-    await fill(p, 'general');
-    await p.locator('main form button[type=submit]').click();
-    check(/^RB-\d+$/.test(await refOf(p).catch(() => '')), 'form works without JavaScript');
+    check(await until(() => p.url().startsWith('https://wa.me/919867339454')), 'WhatsApp opens in the same tab when new tabs are blocked');
     await ctx.close();
   }
   { // Choices carried from a service or course page
@@ -225,176 +176,6 @@ async function formTests() {
     check((await p.locator('#admission-course').inputValue()).length > 5, 'course page preselects its course');
     await ctx.close();
   }
-}
-
-async function admin() {
-  const ctx = await context();
-  const p = await ctx.newPage();
-  watch(p, 'dashboard');
-  const site = async (path: string) => (await fetch(BASE + path)).text();
-  for (const path of ['/admin', '/admin/enquiries', '/admin/export', '/admin/users', '/admin/content/course']) check((await fetch(BASE + path, { redirect: 'manual' })).headers.get('location')?.includes('/admin/login'), `${path} needs sign-in`);
-  const signIn = async (q: Page, email: string, password: string) => { await q.goto(`${BASE}/admin/login`, { waitUntil: 'networkidle' }); await q.locator('[name=email]').fill(email); await q.locator('[name=password]').fill(password); await q.getByRole('button', { name: 'Sign in' }).click(); };
-  const email = process.env.ADMIN_EMAIL!, password = process.env.ADMIN_PASSWORD!;
-  await signIn(p, email, 'wrong password');
-  await p.getByText('do not match').waitFor();
-  await signIn(p, email, password);
-  await p.getByRole('heading', { name: 'Overview' }).waitFor();
-  const cookie = (await ctx.cookies()).find((c) => c.name === 'rb_session');
-  check(cookie?.httpOnly && cookie.sameSite === 'Lax', 'session cookie is protected');
-  for (const path of ['', '/enquiries', ...['page', 'block', 'service', 'course', 'facility', 'venture', 'product', 'leader', 'news', 'gallery', 'video', 'office', 'legal'].map((t) => `/content/${t}`), '/media', '/settings', '/users', '/account', '/activity']) {
-    const r = await p.goto(`${BASE}/admin${path}`);
-    check(r?.status() === 200 && await p.locator('main h1').count() === 1, `dashboard screen ${path || '/'}`);
-    await p.setViewportSize({ width: 390, height: 850 });
-    check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `dashboard ${path} fits a phone`);
-    await p.setViewportSize({ width: 1280, height: 850 });
-    await p.addScriptTag({ content: axe });
-    const found = await p.evaluate(async () => ((await (window as any).axe.run({ runOnly: ['wcag2a', 'wcag2aa'] })).violations as any[]).map((v) => `${v.id} ${v.nodes[0].target}`));
-    check(!found.length, `dashboard ${path} accessibility: ${found.join('; ')}`);
-  }
-  const save = async () => { await p.getByRole('button', { name: 'Save', exact: true }).click(); await p.getByRole('status').first().waitFor(); };
-
-  // Edit a course, see it live in two languages, put it back
-  const { rows: [course] } = await db.query("select * from entries where type = 'course' and status = 'published' order by position limit 1");
-  await site(`/education/${course.slug}`);
-  await p.goto(`${BASE}/admin/content/course/${course.id}`, { waitUntil: 'networkidle' });
-  await p.locator('[name="en.duration"]').fill('Test duration 123');
-  await p.locator('[name="hi.duration"]').fill('परीक्षण अवधि 123');
-  await save();
-  check((await site(`/education/${course.slug}`)).includes('Test duration 123'), 'an edited course is live at once');
-  check((await site(localPath('hi', `/education/${course.slug}`))).includes('परीक्षण अवधि 123'), 'the Hindi edit is live');
-  check((await site(localPath('kn', `/education/${course.slug}`))).includes('Test duration 123'), 'an empty Kannada field shows English');
-  await db.query('update entries set data = $2 where id = $1', [course.id, course.data]);
-
-  // A new item: draft, then published, then deleted
-  await p.goto(`${BASE}/admin/content/news/new`, { waitUntil: 'networkidle' });
-  await p.getByRole('button', { name: 'Save', exact: true }).click();
-  await p.getByText('Add the English name').waitFor();
-  await p.locator('[name="en.name"]').fill('Test announcement <b>x</b>');
-  await p.locator('[name="en.summary"]').fill('Only for testing this website.');
-  await p.locator('[name="en.body"]').fill('## Part one\n\nHello <script>window.bad=1</script>\n\n- a\n- b');
-  await p.locator('[name="shared.date"]').fill(day(0));
-  await p.locator('[name=upload]').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: readFileSync('public/og.png') });
-  await save();
-  const id = p.url().match(/news\/([0-9a-f-]{36})/)?.[1];
-  const { rows: [item] } = await db.query('select slug, status, image_id from entries where id = $1', [id]);
-  check(item?.status === 'draft' && item.image_id, 'a new item starts as a draft with its uploaded photo');
-  check((await fetch(`${BASE}/news/${item.slug}`)).status === 404, 'the draft is not on the website');
-  await p.goto(`${BASE}/admin/content/news/${id}`, { waitUntil: 'networkidle' });
-  await p.locator('[name=status]').selectOption('published');
-  await save();
-  const live = await fetch(`${BASE}/news/${item.slug}`), html = await live.text();
-  check(live.status === 200 && html.includes('<h2') && !html.includes('<script>window.bad') && html.includes(`/media/${item.image_id}`.replace(/\//g, '%2F')), 'the published item is live, with its photo and with code shown as text');
-  check((await site('/news')).includes(item.slug) && (await site('/sitemap.xml')).includes(item.slug), 'it is in the news list and the sitemap');
-  await p.goto(`${BASE}/admin/content/news/${id}`, { waitUntil: 'networkidle' });
-  await p.getByText('Delete this announcement').click();
-  await p.getByRole('button', { name: 'Delete permanently' }).click();
-  await p.waitForURL('**/admin/content/news');
-  check((await fetch(`${BASE}/news/${item.slug}`)).status === 404, 'a deleted item leaves the website');
-
-  // Photo library
-  await p.goto(`${BASE}/admin/media`, { waitUntil: 'networkidle' });
-  await p.locator('[name=file]').setInputFiles({ name: 'bad.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not a photo') });
-  await p.locator('section [name=en]').fill('Library test photo');
-  await p.getByRole('button', { name: 'Upload' }).click();
-  await p.getByText('could not be read as a photo').waitFor();
-  await p.locator('[name=file]').setInputFiles({ name: 'good.png', mimeType: 'image/png', buffer: readFileSync('public/og.png') });
-  await p.getByRole('button', { name: 'Upload' }).click();
-  await p.getByText('Photo added').waitFor();
-  const card = p.locator('li', { hasText: 'Library test photo' }).first();
-  await card.locator('summary').click();
-  await card.getByRole('button', { name: 'Delete photo' }).click();
-  await p.waitForURL('**saved=1');
-  check((await db.query("select 1 from media where alt->>'en' = 'Library test photo'")).rowCount === 0, 'photos upload and delete');
-  await db.query('delete from media where id = $1', [item.image_id]);
-
-  // Settings
-  await p.goto(`${BASE}/admin/settings`, { waitUntil: 'networkidle' });
-  await p.locator('[name=ga_id]').fill('nonsense');
-  await p.getByRole('button', { name: 'Save settings' }).click();
-  await p.getByText('looks like G-').waitFor();
-  await p.locator('[name=ga_id]').fill('G-TEST12345');
-  await p.locator('[name=gsc_token]').fill('token-for-test');
-  await p.locator('[name=instagram]').fill('https://www.instagram.com/example');
-  await p.getByRole('button', { name: 'Save settings' }).click();
-  await p.getByText('Settings saved').waitFor();
-  const home = await site('/');
-  check(home.includes('google-site-verification" content="token-for-test"') && home.includes('instagram.com/example'), 'settings reach the website');
-  {
-    const c = await context(390), v = await c.newPage(), asked: string[] = [];
-    await c.route(/googletagmanager/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: 'text/javascript', body: '' }); });
-    await v.goto(BASE, { waitUntil: 'networkidle' });
-    const bar = v.getByRole('region', { name: /cookie|analytics/i });
-    check(await bar.count() === 1 && !asked.length, 'analytics waits for consent');
-    await bar.getByRole('button').nth(0).click();
-    await v.reload({ waitUntil: 'networkidle' });
-    check(await bar.count() === 0 && !asked.length, 'a refusal is remembered');
-    await v.locator('footer button').click();
-    await bar.getByRole('button').nth(1).click();
-    check(await until(() => asked.length), 'analytics loads after consent');
-    await c.close();
-  }
-  await p.goto(`${BASE}/admin/settings`, { waitUntil: 'networkidle' });
-  for (const k of ['ga_id', 'gsc_token', 'instagram']) await p.locator(`[name=${k}]`).fill('');
-  await p.getByRole('button', { name: 'Save settings' }).click();
-  await p.getByText('Settings saved').waitFor();
-
-  // Enquiry handling
-  const { rows: [q1] } = await db.query("insert into enquiries (form, name, phone, email, data) values ('general', '=Test Formula', '9876543210', 'x@example.com', $1) returning id, ref", [{ name: '=Test Formula', phone: '9876543210', message: '<img src=x onerror=alert(1)>' }]);
-  await p.goto(`${BASE}/admin/enquiries?q=${q1.ref}`);
-  await p.getByRole('link', { name: q1.ref }).click();
-  await p.getByRole('heading', { name: '=Test Formula' }).waitFor();
-  check((await p.getByRole('link', { name: 'WhatsApp' }).getAttribute('href'))?.startsWith('https://wa.me/919876543210'), 'the reply link has the country code');
-  await p.getByRole('button', { name: 'Send the email now' }).click();
-  check(await until(() => mails.some((m) => m.includes(q1.ref))), 'the email can be sent again');
-  await p.goto(`${BASE}/admin/enquiries/${q1.id}`);
-  await p.locator('[name=status]').selectOption('in_progress');
-  await p.locator('[name=notes]').fill('Called back');
-  await save();
-  const { rows: [q2] } = await db.query('select status, notes from enquiries where id = $1', [q1.id]);
-  check(q2.status === 'in_progress' && q2.notes === 'Called back', 'status and notes are saved');
-  const csv = await (await ctx.request.get(`${BASE}/admin/export`)).text();
-  check(csv.includes(q1.ref) && csv.includes(`"'=Test Formula"`), 'the Excel download is complete and safe');
-
-  // Users and roles
-  await p.goto(`${BASE}/admin/users`, { waitUntil: 'networkidle' });
-  await p.locator('[name=name]').fill('Test Editor');
-  await p.locator('[name=email]').fill('editor@example.com');
-  await p.locator('[name=password]').fill('editor password 1');
-  await p.getByRole('button', { name: 'Add user' }).click();
-  await p.getByText('can now sign in').waitFor();
-  const ctx2 = await context(), e = await ctx2.newPage();
-  await signIn(e, 'editor@example.com', 'editor password 1');
-  await e.getByRole('heading', { name: 'Overview' }).waitFor();
-  for (const path of ['settings', 'users', 'activity']) { await e.goto(`${BASE}/admin/${path}`); check(e.url().includes('denied'), `editors cannot open ${path}`); }
-  await e.goto(`${BASE}/admin/enquiries/${q1.id}`);
-  check(await e.getByText('Delete this enquiry').count() === 0, 'editors cannot delete enquiries');
-  await e.goto(`${BASE}/admin/account`, { waitUntil: 'networkidle' });
-  await e.locator('[name=current]').fill('editor password 1');
-  await e.locator('[name=next]').fill('editor password 2');
-  await e.locator('[name=again]').fill('editor password 2');
-  await e.getByRole('button', { name: 'Change password' }).click();
-  await e.getByText('Password changed').waitFor();
-  await p.goto(`${BASE}/admin/enquiries/${q1.id}`);
-  await p.getByText('Delete this enquiry').click();
-  await p.getByRole('button', { name: 'Delete permanently' }).click();
-  await p.waitForURL('**/admin/enquiries');
-  check((await db.query('select 1 from enquiries where id = $1', [q1.id])).rowCount === 0, 'administrators can delete an enquiry');
-  await p.goto(`${BASE}/admin/users`);
-  await p.locator('summary', { hasText: 'Remove' }).click();
-  await p.getByRole('button', { name: 'Remove Test Editor' }).click();
-  await until(async () => (await db.query("select 1 from users where email = 'editor@example.com'")).rowCount === 0);
-  await e.goto(`${BASE}/admin`);
-  check(e.url().includes('/admin/login'), 'a removed user is signed out');
-  await ctx2.close();
-  await p.goto(`${BASE}/admin/activity`);
-  check(await p.getByText('Changed settings').count() > 0, 'changes are in the activity log');
-  await p.getByRole('button', { name: /Sign out/ }).last().click();
-  await p.waitForURL('**/admin/login');
-  await ctx.close();
-  const c3 = await context(), g = await c3.newPage();
-  for (let i = 0; i < 11; i++) { await signIn(g, 'nobody@example.com', `guess ${i} xx`); await g.locator('form [role=alert]').waitFor(); }
-  check(await g.getByText('Too many attempts').count() === 1, 'password guessing is slowed down');
-  await c3.close();
 }
 
 async function interface_() {
@@ -664,11 +445,6 @@ async function homeHero() {
 
 await Promise.all([guard('crawl', crawl), guard('forms', formTests), guard('ui', interface_), guard('ui', homeHero)]);
 await guard('layout', layout);
-await guard('admin', admin);
-if (run('forms')) await db.query("delete from enquiries where data->>'name' in ('Test Person', 'Test Student')");
-if (run('admin')) { await db.query("delete from users where email = 'editor@example.com'"); await db.query("delete from entries where slug like 'test-announcement%'"); }
 await browser.close();
-smtp.close();
-await db.end();
 console.log(`${passed} checks passed, ${failures.length} failed, ${Math.round((Date.now() - started) / 1000)} s`);
 process.exit(failures.length ? 1 : 0);

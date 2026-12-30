@@ -1,16 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from 'react';
-import { submitEnquiry, type EnquiryState } from '@/app/actions';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { localPath, type Locale } from '@/i18n/routes';
 import { ui, type UiKey } from '@/i18n/ui';
-import { forms, todayInIndia, type FormField, type FormName } from '@/lib/forms';
+import { forms, todayInIndia, validate, type FormField, type FormName } from '@/lib/forms';
+import { enquiryMessage } from '@/lib/message';
 import { WhatsAppIcon } from './icons';
 
 export type Choices = Partial<Record<'course' | 'product', { value: string; label: string }[]>>;
 
-/** `compact` is for narrow panels: closer rows and a full-width button. */
+type State = { ok?: { whatsapp: string; email: string }; errors?: Record<string, UiKey> };
+
+/** Checks what was typed and opens WhatsApp with it as a message. Nothing is stored. `compact` is for narrow panels: closer rows and a full-width button. */
 export function EnquiryForm(props: { locale: Locale; form: FormName; choices?: Choices; preset?: Record<string, string>; compact?: boolean; button?: UiKey }) {
   const [round, setRound] = useState(0);
   return <Inner key={round} {...props} again={() => setRound(round + 1)} />;
@@ -18,15 +20,13 @@ export function EnquiryForm(props: { locale: Locale; form: FormName; choices?: C
 
 function Inner({ locale, form, choices = {}, preset = {}, compact, button = 'send', again }: { locale: Locale; form: FormName; choices?: Choices; preset?: Record<string, string>; compact?: boolean; button?: UiKey; again: () => void }) {
   const t = ui(locale);
-  const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, {});
+  const [state, setState] = useState<State>({});
   const ref = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLHeadingElement>(null);
-  const opened = useRef(0);
   const [today, setToday] = useState('');
   const id = (n: string) => `${form}-${n}`;
 
   useEffect(() => {
-    opened.current = Date.now();
     setToday(todayInIndia());
     // Links such as /enquiry/travel?to=Dubai&category=holiday, and the panel on the home page, fill in what is already known.
     new URLSearchParams(location.search).forEach((value, name) => {
@@ -40,19 +40,27 @@ function Inner({ locale, form, choices = {}, preset = {}, compact, button = 'sen
   }, [state]);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault(); // Keeps what was typed if the server finds a mistake. Without JavaScript the form still posts.
-    const fd = new FormData(e.currentTarget);
-    fd.set('elapsed', String(Date.now() - opened.current));
-    startTransition(() => action(fd));
+    e.preventDefault();
+    const raw = Object.fromEntries([...new FormData(e.currentTarget)].map(([k, v]) => [k, String(v)]));
+    const names = (type: 'course' | 'product') => choices[type]?.map((c) => c.value) ?? [];
+    const { values, errors } = validate(form, raw, { course: names('course'), product: names('product') });
+    if (raw.consent !== 'yes') errors.consent = 'e_consent';
+    if (Object.keys(errors).length) return setState({ errors });
+    const ok = enquiryMessage(form, values);
+    setState({ ok });
+    const tab = window.open(ok.whatsapp, '_blank');
+    if (tab) tab.opener = null;
+    else location.href = ok.whatsapp; // The browser blocked a new tab
   }
 
   if (state.ok) {
     return (
       <div className="rounded-2xl bg-mist p-7 md:p-10" role="status">
         <h3 ref={done} tabIndex={-1} className="text-2xl outline-none">{t('sentTitle')}</h3>
-        <p className="mt-4">{t('sentText')} <strong className="whitespace-nowrap text-navy">{state.ok.ref}</strong></p>
+        <p className="mt-4">{t('sentText')}</p>
         <div className="mt-7 flex flex-wrap items-center gap-5">
-          <a className="btn-gold" href={state.ok.whatsapp}><WhatsAppIcon />{t('continueWhatsapp')}</a>
+          <a className="btn-gold" href={state.ok.whatsapp} target="_blank" rel="noopener"><WhatsAppIcon />{t('continueWhatsapp')}</a>
+          <a className="link" href={state.ok.email}>{t('sendEmail')}</a>
           <button type="button" className="link" onClick={again}>{t('another')}</button>
         </div>
       </div>
@@ -63,7 +71,7 @@ function Inner({ locale, form, choices = {}, preset = {}, compact, button = 'sen
   const control = (f: FormField) => {
     const p = {
       id: id(f.name), name: f.name, className: 'field mt-1.5', required: f.required,
-      defaultValue: state.values?.[f.name] ?? preset[f.name] ?? '',
+      defaultValue: preset[f.name] ?? '',
       'aria-invalid': err(f.name) ? true : undefined,
       'aria-describedby': err(f.name) ? id(f.name) + '-error' : undefined,
     };
@@ -82,11 +90,8 @@ function Inner({ locale, form, choices = {}, preset = {}, compact, button = 'sen
   const message = (n: string) => err(n) && <p id={id(n) + '-error'} className="mt-1.5 text-[0.95rem] font-medium text-error">{t(err(n)!)}</p>;
 
   return (
-    <form ref={ref} action={action} onSubmit={onSubmit} noValidate className={`relative grid sm:grid-cols-2 ${compact ? 'gap-x-4 gap-y-3' : 'gap-x-6 gap-y-5'}`}>
-      <input type="hidden" name="form" value={form} />
-      <input type="hidden" name="locale" value={locale} />
-      <div className="absolute -left-[9999px]" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      {state.problem && <p role="alert" className="border-l-[5px] border-error bg-mist p-4 font-medium text-error sm:col-span-2">{t(state.problem)}</p>}
+    <form ref={ref} onSubmit={onSubmit} noValidate className={`relative grid sm:grid-cols-2 ${compact ? 'gap-x-4 gap-y-3' : 'gap-x-6 gap-y-5'}`}>
+      {state.errors && <p role="alert" className="border-l-[5px] border-error bg-mist p-4 font-medium text-error sm:col-span-2">{t('e_summary')}</p>}
       {forms[form].map((f) => (
         <div key={f.name} className={f.wide ? 'sm:col-span-2' : ''}>
           <label htmlFor={id(f.name)} className="font-semibold text-navy">{t(f.label)}{!f.required && <span className="font-normal text-ink/80"> ({t('optional')})</span>}</label>
@@ -96,13 +101,13 @@ function Inner({ locale, form, choices = {}, preset = {}, compact, button = 'sen
       ))}
       <div className="sm:col-span-2">
         <label className="flex gap-3">
-          <input type="checkbox" name="consent" value="yes" id={id('consent')} required defaultChecked={state.values?.consent === 'yes'} aria-invalid={err('consent') ? true : undefined} aria-describedby={err('consent') ? id('consent') + '-error' : undefined} className="mt-1 h-6 w-6 shrink-0 accent-navy" />
+          <input type="checkbox" name="consent" value="yes" id={id('consent')} required aria-invalid={err('consent') ? true : undefined} aria-describedby={err('consent') ? id('consent') + '-error' : undefined} className="mt-1 h-6 w-6 shrink-0 accent-navy" />
           <span>{t('consent')} <Link className="link" href={localPath(locale, '/legal/privacy')}>{t('privacyPolicy')}</Link>.</span>
         </label>
         {message('consent')}
         <p className="mt-4 text-[0.95rem]">{t('noDocs')}</p>
       </div>
-      <div className="sm:col-span-2"><button type="submit" disabled={pending} className={`btn-navy disabled:opacity-70 ${compact ? 'w-full' : 'min-w-48'}`}>{t(pending ? 'sending' : button)}</button></div>
+      <div className="sm:col-span-2"><button type="submit" className={`btn-navy ${compact ? 'w-full' : 'min-w-48'}`}>{t(button)}</button></div>
     </form>
   );
 }

@@ -11,7 +11,7 @@ export type FormField = {
   required?: boolean;
   /** Fixed choices, worded in ui.ts as o_<value>. */
   options?: string[];
-  /** Choices taken from the CMS. */
+  /** Choices taken from the content files. */
   from?: 'course' | 'product';
   autoComplete?: string;
   wide?: boolean;

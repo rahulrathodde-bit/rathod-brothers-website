@@ -17,16 +17,13 @@ const csp = [
 ].join('; ');
 
 const config: NextConfig = {
-  output: 'standalone',
   poweredByHeader: false,
-  serverExternalPackages: ['pg', 'sharp', 'nodemailer'],
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [70, 75],
     localPatterns: [{ pathname: '/media/**' }],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
-  experimental: { serverActions: { bodySizeLimit: '12mb' } },
   async headers() {
     return [
       {
@@ -40,7 +37,6 @@ const config: NextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         ],
       },
-      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ];
   },
 };

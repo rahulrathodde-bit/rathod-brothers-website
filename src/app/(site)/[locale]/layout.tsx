@@ -9,14 +9,14 @@ import { Footer } from '@/components/Footer';
 import { Header, type NavItem } from '@/components/Header';
 import { Motion } from '@/components/Motion';
 import { WhatsAppIcon } from '@/components/icons';
-import { isLocale } from '@/i18n/routes';
+import { isLocale, locales } from '@/i18n/routes';
 import { ui } from '@/i18n/ui';
 import { getBusinesses } from '@/lib/businesses';
 import { getEntries, getEntry, getSettings, siteUrl, waLink } from '@/lib/content';
 
-// Pages are built on first visit and kept until something is saved in the dashboard (or for an hour).
-export const revalidate = 3600;
-export const generateStaticParams = () => [];
+// Every page is built in advance and refreshed once a day, so an offer disappears after its last day.
+export const revalidate = 86400;
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
 export const viewport: Viewport = { themeColor: '#102b50' };
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

@@ -6,11 +6,12 @@ import { ArrowIcon, CheckIcon, ClockIcon, PhoneIcon, PinIcon, TagIcon, WhatsAppI
 import { PageHead, Photo } from '@/components/ui';
 import type { Locale } from '@/i18n/routes';
 import { ui } from '@/i18n/ui';
+import { content } from '@/content';
 import { digits, getEntries, getEntry, getSettings, waLink } from '@/lib/content';
 import { pageMeta } from '@/lib/seo';
 
 type P = { params: Promise<{ locale: Locale; slug: string }> };
-export const generateStaticParams = () => [];
+export const generateStaticParams = () => content.destination.filter((d) => d.shared?.region).map((d) => ({ slug: d.slug }));
 
 export async function generateMetadata({ params }: P) {
   const { locale, slug } = await params;

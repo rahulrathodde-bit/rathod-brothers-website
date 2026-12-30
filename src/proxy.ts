@@ -20,5 +20,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|admin|api|media|.*\\.[a-z0-9]+$).*)'],
+  matcher: ['/((?!_next|media|.*\\.[a-z0-9]+$).*)'],
 };

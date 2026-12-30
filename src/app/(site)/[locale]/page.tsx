@@ -35,7 +35,7 @@ function PlaceCard({ entry, href, action }: { entry: Entry; href: string; action
   );
 }
 
-/** What each part shows, by the slug of the place or of its plan. A place that is hidden in the dashboard drops out. */
+/** What each part shows, by the slug of the place or of its plan. A place that is not in the content files drops out. */
 const sights = ['kenya', 'singapore', 'dubai', 'mauritius', 'vietnam', 'maldives', 'cairo', 'sri-lanka', 'cape-town', 'abu-dhabi', 'china', 'brazil', 'istanbul', 'agra', 'hampi'];
 const europe = ['vienna-classic', 'athens-classic', 'switzerland-classic', 'krakow-classic'];
 const india = ['kashmir-classic', 'jaipur-classic', 'kerala-classic', 'andaman-classic'];

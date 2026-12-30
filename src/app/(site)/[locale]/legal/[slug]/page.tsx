@@ -3,11 +3,11 @@ import { PageHead, RichText } from '@/components/ui';
 import { heroCredits } from '@/lib/heroCredits';
 import type { Locale } from '@/i18n/routes';
 import { ui } from '@/i18n/ui';
-import { getAllEntries, getEntry, type Img } from '@/lib/content';
+import { getAllEntries, getEntry, slugs, type Img } from '@/lib/content';
 import { entryMeta, pageMeta } from '@/lib/seo';
 
 type P = { params: Promise<{ locale: Locale; slug: string }> };
-export const generateStaticParams = () => [];
+export const generateStaticParams = () => [...slugs('legal'), { slug: 'image-credits' }];
 export async function generateMetadata({ params }: P) {
   const { locale, slug } = await params;
   const t = ui(locale);

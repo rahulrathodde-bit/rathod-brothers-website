@@ -5,11 +5,11 @@ import { WhatsAppIcon } from '@/components/icons';
 import { PageHead, Points, RichText } from '@/components/ui';
 import type { Locale } from '@/i18n/routes';
 import { ui } from '@/i18n/ui';
-import { getEntries, getEntry, getSettings, waLink } from '@/lib/content';
+import { getEntries, getEntry, getSettings, waLink, slugs } from '@/lib/content';
 import { entryMeta } from '@/lib/seo';
 
 type P = { params: Promise<{ locale: Locale; slug: string }> };
-export const generateStaticParams = () => [];
+export const generateStaticParams = () => slugs('service');
 export async function generateMetadata({ params }: P) {
   const { locale, slug } = await params;
   const e = await getEntry('service', slug, locale);
