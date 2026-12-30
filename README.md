@@ -56,4 +56,4 @@ SITE_URL=http://localhost:3000 npm run build && npm start   # in one window
 npm run test:site                                            # in another, needs Chrome
 ```
 
-The earlier version with an admin panel and a database is kept under the tag `with-admin-panel`.
+The earlier version with an admin panel and a database is kept in the history: commit `8679b12`.
