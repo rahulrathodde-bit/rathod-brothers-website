@@ -113,6 +113,7 @@ const rows = {
   partnerEnquiry: ['Partnership enquiry', 'साझेदारी पूछताछ', 'ಪಾಲುದಾರಿಕೆ ವಿಚಾರಣೆ'],
   sendEnquiry: ['Send an enquiry', 'पूछताछ भेजें', 'ವಿಚಾರಣೆ ಕಳುಹಿಸಿ'],
   divisionLeadership: ['Division leadership', 'विभागीय नेतृत्व', 'ವಿಭಾಗೀಯ ನಾಯಕತ್ವ'],
+  ourFaculty: ['Our Expert Faculty', 'हमारे विशेषज्ञ शिक्षक', 'ನಮ್ಮ ಪರಿಣತ ಬೋಧಕರು'],
   ourTeam: ['Our team', 'हमारी टीम', 'ನಮ್ಮ ತಂಡ'],
   toAnnounce: ['To be announced', 'घोषणा शीघ्र', 'ಶೀಘ್ರದಲ್ಲಿ ಪ್ರಕಟಣೆ'],
   biography: ['Biography', 'परिचय', 'ಪರಿಚಯ'],

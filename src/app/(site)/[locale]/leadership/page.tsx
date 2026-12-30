@@ -19,7 +19,7 @@ export default async function Leadership({ params }: P) {
   const [page, leaders] = await Promise.all([getEntry('page', 'leadership', locale), getEntries('leader', locale)]);
   const group = leaders.filter((l) => l.shared.group === 'group');
   const division = leaders.filter((l) => l.shared.group === 'division');
-  const team = leaders.filter((l) => l.shared.group === 'team');
+  const people = ([['ourTeam', 'team', 'bg-mist'], ['ourFaculty', 'faculty', '']] as const).map(([title, name, look]) => ({ title, look, list: leaders.filter((l) => l.shared.group === name) })).filter((g) => g.list.length > 0);
   const details = (l: Entry) => (
     <>
       {l.body && <RichText text={l.body} className="mt-5" />}
@@ -41,12 +41,12 @@ export default async function Leadership({ params }: P) {
           ))}
         </div>
       </section>
-      {team.length > 0 && (
-        <section className="band bg-mist">
+      {people.map((g) => (
+        <section key={g.title} className={`band ${g.look}`}>
           <div className="wrap">
-            <h2>{t('ourTeam')}</h2>
+            <h2>{t(g.title)}</h2>
             <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
-              {team.map((l) => (
+              {g.list.map((l) => (
                 <li key={l.id}>
                   <div className="aspect-square frame"><Portrait e={l} /></div>
                   <h3 className="mt-4">{l.name}</h3>
@@ -57,7 +57,7 @@ export default async function Leadership({ params }: P) {
             </ul>
           </div>
         </section>
-      )}
+      ))}
       {division.length > 0 && (
         <section className="band bg-mist">
           <div className="wrap">
