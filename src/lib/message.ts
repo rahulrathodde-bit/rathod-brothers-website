@@ -2,7 +2,7 @@ import { settings } from '@/content/settings';
 import { ui, isUiKey } from '@/i18n/ui';
 import { forms, type FormName } from './forms';
 
-const titles: Record<FormName, string> = { general: 'General enquiry', travel: 'Travel enquiry', admission: 'Admission enquiry', partnership: 'Partnership enquiry', distribution: 'Product enquiry', visa: 'Visa enquiry', passport: 'Passport enquiry', event: 'Event enquiry' };
+const titles: Record<FormName, string> = { quick: 'Quick enquiry', general: 'General enquiry', travel: 'Travel enquiry', admission: 'Admission enquiry', partnership: 'Partnership enquiry', distribution: 'Product enquiry', visa: 'Visa enquiry', passport: 'Passport enquiry', event: 'Event enquiry' };
 
 /** What the visitor typed as one message, with English labels so the office can always read it. */
 export function enquiryMessage(form: FormName, values: Record<string, string>) {

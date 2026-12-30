@@ -22,7 +22,12 @@ async function pool<T>(items: T[], n: number, f: (t: T) => Promise<void>) {
 const executablePath = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
 let visitor = 10;
-const context = (width = 1280, extra = {}): Promise<BrowserContext> => browser.newContext({ viewport: { width, height: 850 }, reducedMotion: 'reduce', extraHTTPHeaders: { 'x-forwarded-for': `10.9.${Math.floor(Math.random() * 250)}.${visitor++}` }, ...extra });
+/** The pop-up form is marked as already shown, so that it does not cover what is tested. `popup` leaves it on. */
+const context = async (width = 1280, extra = {}, popup = false): Promise<BrowserContext> => {
+  const ctx = await browser.newContext({ viewport: { width, height: 850 }, reducedMotion: 'reduce', extraHTTPHeaders: { 'x-forwarded-for': `10.9.${Math.floor(Math.random() * 250)}.${visitor++}` }, ...extra });
+  if (!popup) await ctx.addInitScript(() => sessionStorage.setItem('rb-popup', 'seen'));
+  return ctx;
+};
 const watch = (p: Page, where: string) => {
   p.on('pageerror', (e) => check(false, `${where}: script error ${e}`));
   p.on('console', (m) => { if (m.type() === 'error') check(false, `${where}: console ${m.text().slice(0, 200)}`); });
@@ -251,8 +256,60 @@ const started = Date.now();
 const guard = (name: string, f: () => Promise<void>) => run(name) ? f().catch((e) => check(false, `${name} stopped: ${String(e.stack).slice(0, 700)}`)) : undefined;
 // The dashboard changes content, so it runs after the parts that only read or submit.
 
+async function popup() {
+  await pool([...locales], 3, async (l) => {
+    const phone = l === 'hi';
+    const ctx = await context(phone ? 360 : 1280, phone ? { isMobile: true, hasTouch: true } : {}, true);
+    const opened: string[] = [];
+    await ctx.route('https://wa.me/**', (r) => { opened.push(r.request().url()); return r.fulfill({ contentType: 'text/html', body: 'WhatsApp' }); });
+    const p = await ctx.newPage();
+    watch(p, `pop-up in ${l}`);
+    const box = p.locator('dialog[data-popup]');
+    await p.goto(BASE + localPath(l, '/'), { waitUntil: 'load' });
+    const start = Date.now();
+    await p.waitForTimeout(1800);
+    check(await box.count() === 0, `pop-up in ${l}: not there at once`);
+    await box.waitFor();
+    check(Date.now() - start < 5000, `pop-up in ${l}: opens after about 3 seconds`);
+    await p.addScriptTag({ content: axe });
+    const found = await p.evaluate(async () => ((await (window as any).axe.run('dialog[data-popup]', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations as any[]).map((v) => `${v.id} ${v.nodes[0].target}`));
+    check(!found.length, `pop-up in ${l}: accessibility ${found}`);
+    check(await box.evaluate((e) => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().height <= innerHeight), `pop-up in ${l}: fits the screen`);
+    await box.locator('button[type=submit]').click();
+    check(await until(async () => await box.locator('[aria-invalid=true]').count() === 4), `pop-up in ${l}: an empty form shows four mistakes`);
+    await box.locator('#quick-name').fill('Test Person');
+    await box.locator('#quick-phone').fill('9876543210');
+    await box.locator('#quick-topic').selectOption('topicTravel');
+    await box.locator('#quick-consent').check();
+    const [tab] = await Promise.all([ctx.waitForEvent('page'), box.locator('button[type=submit]').click()]);
+    await box.locator('[role=status]').waitFor();
+    await until(() => opened.length > 0);
+    check(decodeURIComponent(opened[0] ?? '').endsWith('?text=Quick enquiry from the website\n\nFull name: Test Person\nMobile number: 9876543210\nI am interested in: Travel and holidays') && opened[0].startsWith('https://wa.me/919373916454'), `pop-up in ${l}: WhatsApp message ${decodeURIComponent(opened[0] ?? '')}`);
+    await tab.close();
+    if (phone) await box.locator('button').first().tap(); else await p.keyboard.press('Escape');
+    check(await until(async () => await box.count() === 0), `pop-up in ${l}: closes`);
+    await p.goto(BASE + localPath(l, '/about'));
+    await p.waitForTimeout(4200);
+    check(await box.count() === 0, `pop-up in ${l}: once per visit`);
+    await ctx.close();
+  });
+  const ctx = await context(1280, {}, true), p = await ctx.newPage();
+  await p.goto(`${BASE}/contact`);
+  await p.waitForTimeout(4200);
+  check(await p.locator('dialog[data-popup]').count() === 0, 'no pop-up over the contact form');
+  await p.goto(BASE);
+  await p.locator('#trip-to').fill('Du');
+  await p.waitForTimeout(4200);
+  check(await p.locator('dialog[data-popup]').count() === 0, 'no pop-up while someone is typing');
+  await p.locator('#trip-to').blur();
+  await p.locator('dialog[data-popup]').waitFor();
+  await p.mouse.click(5, 5);
+  check(await until(async () => await p.locator('dialog[data-popup]').count() === 0), 'a click beside the pop-up closes it');
+  await ctx.close();
+}
+
 async function homeHero() {
-  const p = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  const p = await (await context()).newPage();
   await p.goto(BASE + '/', { waitUntil: 'load' });
   const trip = p.locator('[data-trip]');
   await trip.locator('#trip-from').fill('Pune');
@@ -447,7 +504,7 @@ async function homeHero() {
   await p.close();
 }
 
-await Promise.all([guard('crawl', crawl), guard('forms', formTests), guard('ui', interface_), guard('ui', homeHero)]);
+await Promise.all([guard('crawl', crawl), guard('forms', formTests), guard('ui', interface_), guard('ui', homeHero), guard('popup', popup)]);
 await guard('layout', layout);
 await browser.close();
 console.log(`${passed} checks passed, ${failures.length} failed, ${Math.round((Date.now() - started) / 1000)} s`);

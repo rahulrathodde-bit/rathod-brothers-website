@@ -75,7 +75,7 @@ function Inner({ locale, form, choices = {}, preset = {}, compact, button = 'sen
       'aria-invalid': err(f.name) ? true : undefined,
       'aria-describedby': err(f.name) ? id(f.name) + '-error' : undefined,
     };
-    if (f.type === 'textarea') return <textarea {...p} rows={4} maxLength={2000} />;
+    if (f.type === 'textarea') return <textarea {...p} rows={f.rows ?? 4} maxLength={2000} />;
     if (f.type === 'select') {
       return (
         <select {...p}>

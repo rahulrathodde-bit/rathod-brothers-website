@@ -1,8 +1,9 @@
 import type { UiKey } from '@/i18n/ui';
 
 export const formNames = ['general', 'travel', 'admission', 'partnership', 'distribution', 'visa', 'passport', 'event'] as const;
-export type FormName = (typeof formNames)[number];
-export const isFormName = (v: unknown): v is FormName => formNames.includes(v as FormName);
+/** The forms with a page of their own, and the short one in the pop-up. */
+export type FormName = (typeof formNames)[number] | 'quick';
+export const isFormName = (v: unknown): v is FormName => (formNames as readonly unknown[]).includes(v);
 
 export type FormField = {
   name: string;
@@ -15,6 +16,7 @@ export type FormField = {
   from?: 'course' | 'product';
   autoComplete?: string;
   wide?: boolean;
+  rows?: number;
 };
 
 const person = (label: UiKey = 'f_name'): FormField[] => [
@@ -27,6 +29,7 @@ const message = (label: UiKey = 'f_message', required = false): FormField => ({ 
 export const travelCategories = ['air', 'holiday', 'hotel', 'corporate', 'visa', 'passport', 'bus', 'train', 'car', 'destination', 'insurance'];
 
 export const forms: Record<FormName, FormField[]> = {
+  quick: [...person(), { name: 'topic', label: 'f_topic', type: 'select', required: true, options: ['topicTravel', 'topicTraining', 'topicAmul', 'topicTrade', 'other'], wide: true }, { ...message('f_message'), rows: 2 }],
   general: [...person(), email(), { name: 'city', label: 'f_city', type: 'text', autoComplete: 'address-level2' }, message('f_message', true)],
   travel: [
     { name: 'category', label: 'f_category', type: 'select', required: true, options: travelCategories, wide: true },

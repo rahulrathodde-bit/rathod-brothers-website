@@ -15,7 +15,7 @@ test('translated addresses convert both ways', () => {
 });
 test('a complete travel enquiry is accepted', () => assert.deepEqual(errorsFor({}), {}));
 test('every form reports its required fields when empty', () => {
-  for (const f of formNames) assert.deepEqual(Object.keys(validate(f, {}, {}, today).errors), forms[f].filter((x) => x.required).map((x) => x.name));
+  for (const f of [...formNames, 'quick'] as const) assert.deepEqual(Object.keys(validate(f, {}, {}, today).errors), forms[f].filter((x) => x.required).map((x) => x.name));
 });
 test('bad values are explained', () => {
   assert.deepEqual(errorsFor({ phone: '12345' }), { phone: 'e_phone' });

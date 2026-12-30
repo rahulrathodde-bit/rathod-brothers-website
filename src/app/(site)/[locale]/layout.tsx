@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
 import { Consent } from '@/components/Consent';
+import { EnquiryPopup } from '@/components/EnquiryPopup';
 import { Footer } from '@/components/Footer';
 import { Header, type NavItem } from '@/components/Header';
 import { Motion } from '@/components/Motion';
@@ -60,6 +61,7 @@ export default async function SiteLayout({ children, params }: { children: React
         <main id="main">{children}</main>
         <Footer locale={locale} offices={offices} legal={legal} settings={settings} tagline={home?.name ?? ''} divisions={divisions} services={kids(services, '/travel')} places={footerPlaces} />
         <a href={wa} aria-label={t('whatsappEnquiry')} className="no-print fixed bottom-4 right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#1b7f4b] text-white shadow-lg transition-colors hover:bg-[#146239]"><WhatsAppIcon className="h-8 w-8" /></a>
+        <EnquiryPopup locale={locale} />
         <Motion />
         {settings.ga_id && <Consent locale={locale} gaId={settings.ga_id} />}
       </body>

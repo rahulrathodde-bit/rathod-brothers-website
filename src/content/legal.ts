@@ -188,7 +188,7 @@ Refund terms for course fees and product orders are given to you in writing befo
     summary: ['The cookies and outside services this website uses.', 'इस वेबसाइट पर प्रयुक्त कुकी और बाहरी सेवाएँ।', 'ಈ ಜಾಲತಾಣ ಬಳಸುವ ಕುಕೀ ಮತ್ತು ಹೊರಗಿನ ಸೇವೆಗಳು.'],
     body: [
       `## Needed for the site
-Your browser remembers your cookie choice on your own device.
+Your browser remembers your cookie choice on your own device. Until you close the page, it also remembers that the short enquiry form was shown, so that it does not open again.
 
 ## Analytics
 If Google Analytics is switched on, it loads only after you choose Allow in the cookie notice. You can change your choice at any time from the link at the bottom of the page.
@@ -196,7 +196,7 @@ If Google Analytics is switched on, it loads only after you choose Allow in the 
 ## Maps and videos
 Google Maps and YouTube load only when you press the button to show them. Google may then set its own cookies.`,
       `## वेबसाइट के लिए आवश्यक
-आपका ब्राउज़र आपकी कुकी पसंद आपके ही उपकरण पर याद रखता है।
+आपका ब्राउज़र आपकी कुकी पसंद आपके ही उपकरण पर याद रखता है। पेज बंद करने तक वह यह भी याद रखता है कि छोटा पूछताछ फ़ॉर्म दिखाया जा चुका है, ताकि वह दोबारा न खुले।
 
 ## एनालिटिक्स
 यदि गूगल एनालिटिक्स चालू है, तो वह आपके अनुमति देने के बाद ही लोड होता है। पृष्ठ के नीचे दिए लिंक से आप कभी भी अपनी पसंद बदल सकते हैं।
@@ -204,7 +204,7 @@ Google Maps and YouTube load only when you press the button to show them. Google
 ## नक्शे और वीडियो
 गूगल मैप्स और यूट्यूब तभी लोड होते हैं जब आप उन्हें दिखाने का बटन दबाते हैं। तब गूगल अपनी कुकी रख सकता है।`,
       `## ಜಾಲತಾಣಕ್ಕೆ ಅಗತ್ಯ
-ನಿಮ್ಮ ಕುಕೀ ಆಯ್ಕೆಯನ್ನು ಬ್ರೌಸರ್ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ನೆನಪಿಡುತ್ತದೆ.
+ನಿಮ್ಮ ಕುಕೀ ಆಯ್ಕೆಯನ್ನು ಬ್ರೌಸರ್ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ನೆನಪಿಡುತ್ತದೆ. ಕಿರು ವಿಚಾರಣಾ ಫಾರ್ಮ್ ಮತ್ತೆ ತೆರೆಯದಂತೆ, ಅದನ್ನು ಒಮ್ಮೆ ತೋರಿಸಿದ್ದನ್ನೂ ಪುಟ ಮುಚ್ಚುವವರೆಗೆ ನೆನಪಿಡುತ್ತದೆ.
 
 ## ಅನಾಲಿಟಿಕ್ಸ್
 ಗೂಗಲ್ ಅನಾಲಿಟಿಕ್ಸ್ ಸಕ್ರಿಯವಾಗಿದ್ದರೆ, ನೀವು ಅನುಮತಿಸಿದ ನಂತರವೇ ಲೋಡ್ ಆಗುತ್ತದೆ. ಪುಟದ ಕೆಳಗಿನ ಕೊಂಡಿಯಿಂದ ಯಾವಾಗ ಬೇಕಾದರೂ ಆಯ್ಕೆ ಬದಲಿಸಬಹುದು.

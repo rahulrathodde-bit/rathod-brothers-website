@@ -34,6 +34,7 @@ Then open http://localhost:3000
 | Courses and facilities | `src/content/courses.ts` |
 | Ventures and products | `src/content/enterprises.ts` |
 | Visa, passport and event help | `src/content/guides.ts` |
+| Pop-up enquiry form (waiting time, pages without it) | `src/components/EnquiryPopup.tsx` |
 | Policies | `src/content/legal.ts` |
 | Buttons, labels and messages | `src/i18n/` |
 
