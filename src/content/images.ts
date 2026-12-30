@@ -224,6 +224,8 @@ export const images: SeedImage[] = [
   own('kumar', 'Kumar H. Rathod', 'कुमार एच. राठौड़', 'ಕುಮಾರ್ ಎಚ್. ರಾಠೋಡ್'),
   own('chandrakant', 'Chandrakant Hemalu Rathod', 'चंद्रकांत हेमलु राठौड़', 'ಚಂದ್ರಕಾಂತ್ ಹೇಮಲು ರಾಠೋಡ್'),
   own('poornima', 'Poornima Kumar Rathod', 'पूर्णिमा कुमार राठौड़', 'ಪೂರ್ಣಿಮಾ ಕುಮಾರ್ ರಾಠೋಡ್'),
+  own('kiran', 'Kiran Tondale', 'किरण तोंडले', 'ಕಿರಣ್ ತೊಂಡಲೆ'),
+  own('shyam', 'Shyam Waghmare', 'श्याम वाघमारे', 'ಶ್ಯಾಮ್ ವಾಘ್ಮಾರೆ'),
   own('rahul', 'Rahul Rathod', 'राहुल राठौड़', 'ರಾಹುಲ್ ರಾಠೋಡ್'),
   own('umesh', 'Umesh Rathod', 'उमेश राठौड़', 'ಉಮೇಶ್ ರಾಠೋಡ್'),
   own('nikita', 'Nikita Rathod', 'निकिता राठौड़', 'ನಿಕಿತಾ ರಾಠೋಡ್'),
